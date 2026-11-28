@@ -1,4 +1,381 @@
 {
+ "308": {
+  "num": 308,
+  "data": "2026-11-28",
+  "hora": "12:00",
+  "cliente": "Alan S.",
+  "cliente_id": "cd702b2d41",
+  "total": 150.77,
+  "unidades": 3,
+  "status": "Recebido",
+  "pagamento": "Getnet - Pix",
+  "envio_status": "Enviada",
+  "envio": "Frete grátis a partir de R$ 115,00",
+  "itens": []
+ },
+ "307": {
+  "num": 307,
+  "data": "2026-11-28",
+  "hora": "00:42",
+  "cliente": "Gabriela B.",
+  "cliente_id": "a64c4c690d",
+  "total": 52.98,
+  "unidades": 1,
+  "status": "Recusado",
+  "pagamento": "Getnet - Pix",
+  "envio_status": "Por embalar",
+  "envio": "Frete fixo",
+  "itens": []
+ },
+ "306": {
+  "num": 306,
+  "data": "2026-11-28",
+  "hora": "00:07",
+  "cliente": "Guilherme B.",
+  "cliente_id": "7b19f5730f",
+  "total": 119.97,
+  "unidades": 3,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Enviada",
+  "envio": "Frete grátis a partir de R$ 115,00",
+  "itens": []
+ },
+ "305": {
+  "num": 305,
+  "data": "2026-11-27",
+  "hora": "19:53",
+  "cliente": "Caio O.",
+  "cliente_id": "e651f4472c",
+  "total": 101.77,
+  "unidades": 2,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Enviada",
+  "envio": "São Paulo",
+  "itens": []
+ },
+ "304": {
+  "num": 304,
+  "data": "2026-11-27",
+  "hora": "18:24",
+  "cliente": "Olívia C.",
+  "cliente_id": "bbdbf36f62",
+  "total": 121.77,
+  "unidades": 2,
+  "status": "Recebido",
+  "pagamento": "Getnet - Pix",
+  "envio_status": "Enviada",
+  "envio": "São Paulo",
+  "itens": []
+ },
+ "303": {
+  "num": 303,
+  "data": "2026-11-27",
+  "hora": "16:36",
+  "cliente": "Sarah M.",
+  "cliente_id": "c8e0e05e9c",
+  "total": 225.95,
+  "unidades": 5,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Enviada",
+  "envio": "Frete grátis a partir de R$ 115,00",
+  "itens": []
+ },
+ "302": {
+  "num": 302,
+  "data": "2026-11-27",
+  "hora": "16:05",
+  "cliente": "Ana T.",
+  "cliente_id": "861fd9dd6b",
+  "total": 110.97,
+  "unidades": 2,
+  "status": "Recebido",
+  "pagamento": "Getnet - Pix",
+  "envio_status": "Enviada",
+  "envio": "São Paulo",
+  "itens": []
+ },
+ "301": {
+  "num": 301,
+  "data": "2026-11-27",
+  "hora": "13:51",
+  "cliente": "Fernanda V.",
+  "cliente_id": "d7e5357b9c",
+  "total": 160.77,
+  "unidades": 3,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Enviada",
+  "envio": "Frete grátis a partir de R$ 115,00",
+  "itens": []
+ },
+ "300": {
+  "num": 300,
+  "data": "2026-11-26",
+  "hora": "23:00",
+  "cliente": "Antonia G.",
+  "cliente_id": "ceff21ecba",
+  "total": 276.91,
+  "unidades": 9,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Enviada",
+  "envio": "Frete grátis a partir de R$ 115,00",
+  "itens": [
+   {
+    "produto": "COLEIRA ROSA",
+    "variante": "PP",
+    "sku": "354290883PP",
+    "qtd": 1,
+    "preco": 29.99,
+    "total": 29.99
+   },
+   {
+    "produto": "PEITORAL H FLORECER",
+    "variante": "PP",
+    "sku": "354290538PP",
+    "qtd": 2,
+    "preco": 29.99,
+    "total": 59.98
+   },
+   {
+    "produto": "PEITORAL MOLETOM AERADO TATTOO LOVE",
+    "variante": "P",
+    "sku": "354290955P",
+    "qtd": 1,
+    "preco": 36.99,
+    "total": 36.99
+   },
+   {
+    "produto": "COLEIRA TATTOO MARINHEIRO",
+    "variante": "PP",
+    "sku": "354291071PP",
+    "qtd": 2,
+    "preco": 29.99,
+    "total": 59.98
+   },
+   {
+    "produto": "PEITORAL H TATTOO LOVE",
+    "variante": "PP",
+    "sku": "354291058PP",
+    "qtd": 3,
+    "preco": 29.99,
+    "total": 89.97
+   }
+  ]
+ },
+ "299": {
+  "num": 299,
+  "data": "2026-11-26",
+  "hora": "22:38",
+  "cliente": "Gabriel F.",
+  "cliente_id": "192406ddd4",
+  "total": 139.96,
+  "unidades": 4,
+  "status": "Recebido",
+  "pagamento": "Getnet - Pix",
+  "envio_status": "Enviada",
+  "envio": "Frete grátis a partir de R$ 115,00",
+  "itens": [
+   {
+    "produto": "PEITORAL H POA POA",
+    "variante": "P",
+    "sku": "354290786P",
+    "qtd": 1,
+    "preco": 39.99,
+    "total": 39.99
+   },
+   {
+    "produto": "PEITORAL H TATTOO LOVE",
+    "variante": "M",
+    "sku": "354291058M",
+    "qtd": 1,
+    "preco": 39.99,
+    "total": 39.99
+   },
+   {
+    "produto": "COLEIRA POA POA",
+    "variante": "P",
+    "sku": "354290738P",
+    "qtd": 1,
+    "preco": 29.99,
+    "total": 29.99
+   },
+   {
+    "produto": "COLEIRA TATTOO LOVE",
+    "variante": "M",
+    "sku": "354291076M",
+    "qtd": 1,
+    "preco": 29.99,
+    "total": 29.99
+   }
+  ]
+ },
+ "298": {
+  "num": 298,
+  "data": "2026-11-26",
+  "hora": "18:35",
+  "cliente": "Sarah N.",
+  "cliente_id": "be343036dd",
+  "total": 189.96,
+  "unidades": 4,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Enviada",
+  "envio": "Frete grátis a partir de R$ 115,00",
+  "itens": [
+   {
+    "produto": "PEITORAL H + GUIA LARANJINHA PP",
+    "variante": "",
+    "sku": "TCH0030",
+    "qtd": 1,
+    "preco": 89.99,
+    "total": 89.99
+   },
+   {
+    "produto": "COLEIRA TATTOO MARINHEIRO",
+    "variante": "P",
+    "sku": "354291071P",
+    "qtd": 1,
+    "preco": 29.99,
+    "total": 29.99
+   },
+   {
+    "produto": "COLEIRA DE GATO POA POA",
+    "variante": "Único",
+    "sku": "TCH0055",
+    "qtd": 1,
+    "preco": 29.99,
+    "total": 29.99
+   },
+   {
+    "produto": "COLEIRA DE GATO FLORECER",
+    "variante": "Único",
+    "sku": "TCH0015",
+    "qtd": 1,
+    "preco": 39.99,
+    "total": 39.99
+   }
+  ]
+ },
+ "297": {
+  "num": 297,
+  "data": "2026-11-26",
+  "hora": "18:15",
+  "cliente": "Felipe C.",
+  "cliente_id": "10728c7504",
+  "total": 62.98,
+  "unidades": 1,
+  "status": "Recebido",
+  "pagamento": "Getnet - Pix",
+  "envio_status": "Enviada",
+  "envio": "Frete fixo",
+  "itens": [
+   {
+    "produto": "PEITORAL H OCEAN",
+    "variante": "M",
+    "sku": "354291235M",
+    "qtd": 1,
+    "preco": 49.99,
+    "total": 49.99
+   }
+  ]
+ },
+ "296": {
+  "num": 296,
+  "data": "2026-11-26",
+  "hora": "17:58",
+  "cliente": "Laura C.",
+  "cliente_id": "1f6103a986",
+  "total": 122.91,
+  "unidades": 1,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Enviada",
+  "envio": "São Paulo",
+  "itens": [
+   {
+    "produto": "CONJUNTO AIR MESH BORDÔ GATO",
+    "variante": "Único",
+    "sku": "7890774124520",
+    "qtd": 1,
+    "preco": 111.92,
+    "total": 111.92
+   }
+  ]
+ },
+ "295": {
+  "num": 295,
+  "data": "2026-11-26",
+  "hora": "12:34",
+  "cliente": "Rodrigo H.",
+  "cliente_id": "30e4332c00",
+  "total": 130.77,
+  "unidades": 3,
+  "status": "Recebido",
+  "pagamento": "Getnet - Pix",
+  "envio_status": "Enviada",
+  "envio": "Frete grátis a partir de R$ 115,00",
+  "itens": [
+   {
+    "produto": "GUIA CALIFORNIA",
+    "variante": "G",
+    "sku": "354290993G",
+    "qtd": 1,
+    "preco": 60.79,
+    "total": 60.79
+   },
+   {
+    "produto": "COLEIRA CALIFÓRNIA",
+    "variante": "G",
+    "sku": "354291065G",
+    "qtd": 1,
+    "preco": 29.99,
+    "total": 29.99
+   },
+   {
+    "produto": "GUIA CORDA BLACK",
+    "variante": "G",
+    "sku": "354290818G",
+    "qtd": 1,
+    "preco": 39.99,
+    "total": 39.99
+   }
+  ]
+ },
+ "294": {
+  "num": 294,
+  "data": "2026-11-26",
+  "hora": "12:29",
+  "cliente": "Rodrigo H.",
+  "cliente_id": "30e4332c00",
+  "total": 103.77,
+  "unidades": 2,
+  "status": "Recusado",
+  "pagamento": "Getnet - Pix",
+  "envio_status": "Por embalar",
+  "envio": "Frete fixo",
+  "itens": [
+   {
+    "produto": "COLEIRA CALIFÓRNIA",
+    "variante": "G",
+    "sku": "354291065G",
+    "qtd": 1,
+    "preco": 29.99,
+    "total": 29.99
+   },
+   {
+    "produto": "GUIA CALIFORNIA",
+    "variante": "G",
+    "sku": "354290993G",
+    "qtd": 1,
+    "preco": 60.79,
+    "total": 60.79
+   }
+  ]
+ },
  "293": {
   "num": 293,
   "data": "2026-11-24",
