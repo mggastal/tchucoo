@@ -201,6 +201,12 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;font
 <section id="produtos">
   <h2>Produtos</h2>
   <div class="sub" id="prodCob"></div>
+  <div class="grid2" style="margin-bottom:14px">
+    <div class="card"><h3>Gato × Cachorro</h3><div class="ch">Valor dos produtos, sem frete, pela categoria do site. Um pedido com itens dos dois conta nas duas linhas de pedidos.</div>
+      <div class="cv" style="height:120px"><canvas id="cEsp"></canvas></div><div class="tw" style="margin-top:10px"><table id="tEsp"></table></div></div>
+    <div class="card"><h3><span>Gato × Cachorro <span class="gtx" id="espGtx">por semana</span></span></h3><div class="ch">Faturamento dos produtos de cada um no período</div>
+      <div class="cv"><canvas id="cEspT"></canvas></div></div>
+  </div>
   <div class="grid2">
     <div class="card"><h3>Faturamento por tipo de produto</h3><div class="cv"><canvas id="cTipo"></canvas></div></div>
     <div class="card"><h3>Mais vendidos</h3><div class="tw" style="max-height:290px"><table id="tProd"></table></div></div>
@@ -549,15 +555,34 @@ function renderProdutos(A){
   prodCob.innerHTML = faltam ? `${faltam} ${faltam>1?'pedidos do período vieram':'pedido do período veio'} sem os produtos e ${faltam>1?'ficam':'fica'} fora do ranking.` : '';
   prodCob.style.display = faltam ? '' : 'none';
   const tipos = {}, prods = {};
-  com.forEach(p=>p.itens.forEach(([nome,varr,q,tot,tipo])=>{
+  const ESP = ['Gato','Cachorro'], ECOR = {Gato:C.maroon, Cachorro:C.gold};
+  const esp = {}; ESP.forEach(e=>esp[e]={fat:0,q:0,ped:new Set()});
+  const porDiaEsp = S.fim>=addD(S.ini,21);   // período longo: agrupa por semana
+  const kE = d => porDiaEsp ? segunda(d) : d;
+  const serie = {}; diasEntre(S.ini,S.fim).forEach(d=>{ const k=kE(d); serie[k]=serie[k]||{d:k,ini:d,fim:d,Gato:0,Cachorro:0}; serie[k].fim=d; });
+  com.forEach(p=>p.itens.forEach(([nome,varr,q,tot,tipo,e])=>{
+    e = e||'Cachorro';
     tipos[tipo] = tipos[tipo]||{fat:0,q:0}; tipos[tipo].fat+=tot; tipos[tipo].q+=q;
-    prods[nome] = prods[nome]||{nome,tipo,fat:0,q:0,ped:new Set()}; prods[nome].fat+=tot; prods[nome].q+=q; prods[nome].ped.add(p.num);
+    prods[nome] = prods[nome]||{nome,tipo,e,fat:0,q:0,ped:new Set()}; prods[nome].fat+=tot; prods[nome].q+=q; prods[nome].ped.add(p.num);
+    esp[e].fat+=tot; esp[e].q+=q; esp[e].ped.add(p.num); if(serie[kE(p.data)]) serie[kE(p.data)][e]+=tot;
   }));
+  const totE = esp.Gato.fat+esp.Cachorro.fat;
+  chart('cEsp', {type:'bar', data:{labels:ESP, datasets:[{label:'Faturamento', data:ESP.map(e=>esp[e].fat), backgroundColor:ESP.map(e=>ECOR[e]), borderRadius:{topRight:4,bottomRight:4}, borderSkipped:'left', maxBarThickness:34}]},
+    options:{indexAxis:'y', scales:{y:{grid:{display:false}}, x:{...eixoY(kfmt), grace:'30%'}}, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>{const x=esp[ESP[c.dataIndex]]; return ['Faturamento: '+brl(x.fat)+' ('+pct(totE?x.fat/totE*100:null)+')','Unidades: '+x.q,'Pedidos: '+x.ped.size];}}}, datalabels:{anchor:'end',align:'right'}}}},
+    v=>brl0(v)+(totE?' · '+Math.round(v/totE*100)+'%':''));
+  tabela('tEsp', ['','Faturamento','% fat.','Unid.','Pedidos','Média por pedido'], ESP.map(e=>{ const x=esp[e], n=x.ped.size; return [
+    [`<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${ECOR[e]};margin-right:6px"></span>${e}`, e], [brl(x.fat),x.fat], [pct(totE?x.fat/totE*100:null),x.fat], [n0(x.q),x.q], [n0(n),n], [n?brl(x.fat/n):'–', n?x.fat/n:-1]]; }));
+  espGtx.textContent = porDiaEsp ? 'por semana' : 'por dia';
+  const SE = Object.values(serie).sort((a,b)=>a.d<b.d?-1:1);
+  const LE = SE.map(r=>porDiaEsp ? [dBR(r.ini)+' até', dBR(r.fim)+(nDias(r.ini,r.fim)<7?'*':'')] : dBR(r.d));
+  chart('cEspT', {type:'bar', data:{labels:LE, datasets:ESP.map(e=>({...barra(e, SE.map(r=>r[e]), ECOR[e]), stack:'s', borderRadius:0, borderSkipped:false, borderColor:'#fff', borderWidth:{top:1}}))},
+    options:{scales:{x:{...eixoX, stacked:true}, y:{...eixoY(kfmt), stacked:true}}, plugins:{tooltip:{mode:'index', callbacks:{label:c=>c.dataset.label+': '+brl(c.raw), footer:c=>{const t=c.reduce((s,x)=>s+x.raw,0); return 'Total: '+brl(t)+(t?' · Gato '+pct(c[0].raw/t*100):'');}}},
+      datalabels:{anchor:'center', align:'center', color:'#fff', display:c=>{const mx=Math.max(...SE.map(r=>r.Gato+r.Cachorro)); return c.dataset.data[c.dataIndex]>mx*.07 && SE.length<=16 ? 'auto':false;}}, legend:{display:true, position:'top', align:'end', labels:{boxWidth:10, boxHeight:10, font:{size:11}}}}}}, v=>brl0(v));
   const T = Object.entries(tipos).sort((a,b)=>b[1].fat-a[1].fat);
   chart('cTipo', {type:'bar', data:{labels:T.map(t=>t[0]), datasets:[{...barra('Faturamento',T.map(t=>t[1].fat),C.fat), borderRadius:{topRight:4,bottomRight:4}, borderSkipped:'left'}]},
     options:{indexAxis:'y', scales:{y:{grid:{display:false}}, x:{...eixoY(kfmt)}}, plugins:{tooltip:{callbacks:{label:c=>{const t=T[c.dataIndex][1]; return ['Faturamento: '+brl(t.fat),'Unidades: '+t.q];}}}, datalabels:{anchor:'end',align:'right'}}}}, v=>brl0(v));
-  const L = Object.values(prods).sort((a,b)=>b.fat-a.fat).map(p=>[[p.nome.charAt(0)+p.nome.slice(1).toLowerCase(), p.nome],[n0(p.q),p.q],[n0(p.ped.size),p.ped.size],[brl(p.fat),p.fat]]);
-  tabela('tProd', ['Produto','Unid.','Pedidos','Faturamento'], L);
+  const L = Object.values(prods).sort((a,b)=>b.fat-a.fat).map(p=>[[p.nome.charAt(0)+p.nome.slice(1).toLowerCase(), p.nome],[p.e,p.e],[n0(p.q),p.q],[n0(p.ped.size),p.ped.size],[brl(p.fat),p.fat]]);
+  tabela('tProd', ['Produto','Pet','Unid.','Pedidos','Faturamento'], L);
 }
 
 // ── campanhas ──

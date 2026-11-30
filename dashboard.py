@@ -204,6 +204,19 @@ def tipo_produto(nome):
     return n.split()[0].title() if n else "Outro"
 
 
+ESPECIE = json.loads(Path("especie.json").read_text(encoding="utf-8")) if Path("especie.json").exists() else {}
+
+
+def especie(nome):
+    """Gato/Cachorro pela categoria do site (especie.json); fora dele, pelo nome."""
+    n = nome.upper().strip()
+    if n in ESPECIE:
+        return ESPECIE[n]
+    if re.search(r"\b(GATO|CAT)\b", n) or n.startswith("CONJUNTO PEITORAL"):
+        return "Gato"
+    return "Cachorro"
+
+
 def pedidos():
     base = json.loads(Path("pedidos.json").read_text(encoding="utf-8"))
     validos, fora = [], []
@@ -224,7 +237,7 @@ def pedidos():
         validos.append([
             p["num"], p["data"], p["hora"] or "", p["total"], p["unidades"] or 0,
             p["cliente_id"], p["cliente"], pag, p["envio"],
-            [[i["produto"], i["variante"], i["qtd"], i["total"], tipo_produto(i["produto"])]
+            [[i["produto"], i["variante"], i["qtd"], i["total"], tipo_produto(i["produto"]), especie(i["produto"])]
              for i in p["itens"]],
         ])
     validos.sort(key=lambda x: (x[1], x[2]))
