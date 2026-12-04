@@ -1,4 +1,58 @@
 {
+ "323": {
+  "num": 323,
+  "data": "2026-12-03",
+  "hora": "17:50",
+  "cliente": "Rafaela S.",
+  "cliente_id": "5a968ce2f9",
+  "total": 52.98,
+  "unidades": 1,
+  "status": "Recebido",
+  "pagamento": "Getnet - Pix",
+  "envio_status": "Enviada",
+  "envio": "Frete fixo",
+  "itens": [
+   {
+    "produto": "COLEIRA DE GATO CALIFÓRNIA",
+    "variante": "Único",
+    "sku": "TCH0160",
+    "qtd": 1,
+    "preco": 39.99,
+    "total": 39.99
+   }
+  ]
+ },
+ "322": {
+  "num": 322,
+  "data": "2026-12-02",
+  "hora": "13:11",
+  "cliente": "Caroline M.",
+  "cliente_id": "61ef6e3630",
+  "total": 145.44,
+  "unidades": 2,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Enviada",
+  "envio": "Frete grátis a partir de R$ 115,00",
+  "itens": [
+   {
+    "produto": "PEITORAL CAT FITA BORDÔ",
+    "variante": "",
+    "sku": "7897005601300",
+    "qtd": 1,
+    "preco": 71.92,
+    "total": 71.92
+   },
+   {
+    "produto": "CONJUNTO DE GATO PEITORAL+ GUIA FITA BLACK",
+    "variante": "Único",
+    "sku": "TCH0093",
+    "qtd": 1,
+    "preco": 73.52,
+    "total": 73.52
+   }
+  ]
+ },
  "321": {
   "num": 321,
   "data": "2026-12-01",
