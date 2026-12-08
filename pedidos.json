@@ -1,4 +1,121 @@
 {
+ "326": {
+  "num": 326,
+  "data": "2026-12-07",
+  "hora": "21:16",
+  "cliente": "Ana B.",
+  "cliente_id": "cd8209a66f",
+  "total": 55.98,
+  "unidades": 1,
+  "status": "Recebido",
+  "pagamento": "Getnet - Pix",
+  "envio_status": "Enviada",
+  "envio": "São Paulo",
+  "itens": [
+   {
+    "produto": "ADAPTADOR DE CINTO DE SEGURANÇA LARANJINHA",
+    "variante": "Único",
+    "sku": "TCH0022",
+    "qtd": 1,
+    "preco": 44.99,
+    "total": 44.99
+   }
+  ]
+ },
+ "325": {
+  "num": 325,
+  "data": "2026-12-07",
+  "hora": "12:37",
+  "cliente": "Keila B.",
+  "cliente_id": "2c1e1c3b99",
+  "total": 147.04,
+  "unidades": 2,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Enviada",
+  "envio": "Frete grátis a partir de R$ 115,00",
+  "itens": [
+   {
+    "produto": "CONJUNTO PEITORAL+ GUIA FITA CALIFÓRNIA",
+    "variante": "Único",
+    "sku": "TCH0143",
+    "qtd": 1,
+    "preco": 73.52,
+    "total": 73.52
+   },
+   {
+    "produto": "CONJUNTO PEITORAL+ GUIA FITA POA POA",
+    "variante": "Único",
+    "sku": "TCH0046",
+    "qtd": 1,
+    "preco": 73.52,
+    "total": 73.52
+   }
+  ]
+ },
+ "324": {
+  "num": 324,
+  "data": "2026-12-06",
+  "hora": "02:16",
+  "cliente": "Priscila A.",
+  "cliente_id": "3b1f80f37b",
+  "total": 319.14,
+  "unidades": 6,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Enviada",
+  "envio": "Frete grátis a partir de R$ 115,00",
+  "itens": [
+   {
+    "produto": "GUIA ROSA",
+    "variante": "G",
+    "sku": "354290849G",
+    "qtd": 1,
+    "preco": 60.79,
+    "total": 60.79
+   },
+   {
+    "produto": "GUIA LARANJINHA",
+    "variante": "G",
+    "sku": "354290855G",
+    "qtd": 1,
+    "preco": 60.79,
+    "total": 60.79
+   },
+   {
+    "produto": "GUIA LAGOON TURQUESA",
+    "variante": "G",
+    "sku": "354290859G",
+    "qtd": 1,
+    "preco": 60.79,
+    "total": 60.79
+   },
+   {
+    "produto": "COLEIRA OCEAN",
+    "variante": "M",
+    "sku": "354291238M",
+    "qtd": 1,
+    "preco": 36.79,
+    "total": 36.79
+   },
+   {
+    "produto": "PEITORAL MOLETOM AERADO HAHAHA",
+    "variante": "M",
+    "sku": "354290947M",
+    "qtd": 1,
+    "preco": 49.99,
+    "total": 49.99
+   },
+   {
+    "produto": "PEITORAL MOLETOM AERADO OCEAN",
+    "variante": "M",
+    "sku": "354290926M",
+    "qtd": 1,
+    "preco": 49.99,
+    "total": 49.99
+   }
+  ]
+ },
  "323": {
   "num": 323,
   "data": "2026-12-03",
