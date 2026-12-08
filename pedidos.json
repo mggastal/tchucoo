@@ -1,4 +1,91 @@
 {
+ "327": {
+  "num": 327,
+  "data": "2026-12-08",
+  "hora": "17:59",
+  "cliente": "Lavínia M.",
+  "cliente_id": "b1058e7c9b",
+  "total": 791.1,
+  "unidades": 9,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Por embalar",
+  "envio": "Frete fixo",
+  "itens": [
+   {
+    "produto": "CONJUNTO PEITORAL+ GUIA NEOPRENE CIRCUS",
+    "variante": "Único",
+    "sku": "TCH0007",
+    "qtd": 1,
+    "preco": 119.92,
+    "total": 119.92
+   },
+   {
+    "produto": "GUIA ECO",
+    "variante": "P",
+    "sku": "354290681P",
+    "qtd": 1,
+    "preco": 60.79,
+    "total": 60.79
+   },
+   {
+    "produto": "GUIA CORDA ROSA PITAYA",
+    "variante": "P",
+    "sku": "354290816P",
+    "qtd": 1,
+    "preco": 124.0,
+    "total": 124.0
+   },
+   {
+    "produto": "PEITORAL H TECHNO",
+    "variante": "PP",
+    "sku": "354290546PP",
+    "qtd": 1,
+    "preco": 55.99,
+    "total": 55.99
+   },
+   {
+    "produto": "PEITORAL H SUNNY",
+    "variante": "PP",
+    "sku": "354290779PP",
+    "qtd": 1,
+    "preco": 55.99,
+    "total": 55.99
+   },
+   {
+    "produto": "GUIA POA POA",
+    "variante": "P",
+    "sku": "354290674P",
+    "qtd": 1,
+    "preco": 60.79,
+    "total": 60.79
+   },
+   {
+    "produto": "GUIA SUNNY",
+    "variante": "PP",
+    "sku": "354290671PP",
+    "qtd": 1,
+    "preco": 60.79,
+    "total": 60.79
+   },
+   {
+    "produto": "CONJUNTO PEITORAL+ GUIA NEOPRENE HAPPY",
+    "variante": "Único",
+    "sku": "TCH0043",
+    "qtd": 1,
+    "preco": 119.92,
+    "total": 119.92
+   },
+   {
+    "produto": "CONJUNTO PEITORAL+ GUIA NEOPRENE FLORECER",
+    "variante": "Único",
+    "sku": "TCH0008",
+    "qtd": 1,
+    "preco": 119.92,
+    "total": 119.92
+   }
+  ]
+ },
  "326": {
   "num": 326,
   "data": "2026-12-07",
