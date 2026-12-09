@@ -85,6 +85,7 @@ def main():
     adm = ler('admin.json', {})
     gn = ler('getnet.json', {})
     ver = ler('veredito.json', {})
+    extra = ler('itens_extra.json', {})   # itens de pedidos que ainda não estão no pedidos.json
     itens = {str(p['num']): p for p in json.loads((AQUI.parent / 'pedidos.json').read_text(encoding='utf-8')).values()}
 
     # 1º pedido em que a Getnet passou a receber IP/aparelho do cliente: antes disso o "sem IP" era geral
@@ -106,7 +107,7 @@ def main():
         email = (a.get('email') or '').strip().lower()
         dom = email.split('@')[-1] if '@' in email else ''
         pix = a.get('pm') == 'pix'
-        it = itens.get(n, {}).get('itens', [])
+        it = itens.get(n, {}).get('itens', []) or [{'produto': x[0], 'variante': x[1] or '', 'qtd': x[2]} for x in extra.get(n, [])]
         P.append(dict(
             num=int(n), id=a['id'], data=dt.strftime('%Y-%m-%d'), hora=dt.strftime('%H:%M'), nome=(a.get('nome') or '').strip(), email=email, dom=dom,
             tel=tel, ddd=ddd, ddd_uf=DDD.get(ddd, ''), cpf=cpf, cpf_ok=cpf_valido(cpf) if cpf else None, cpf_reg=CPF_REG.get(cpf[8], []) if len(cpf) == 11 else [],
