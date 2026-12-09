@@ -33,7 +33,9 @@ CPF_REG = {'0':['RS'],'1':['DF','GO','MS','MT','TO'],'2':['AC','AM','AP','PA','R
 COMUNS = {'gmail.com','hotmail.com','outlook.com','outlook.com.br','live.com','yahoo.com','yahoo.com.br','icloud.com','me.com','mac.com','uol.com.br',
           'bol.com.br','terra.com.br','ig.com.br','msn.com','globo.com','globomail.com','hotmail.com.br','live.com.br','protonmail.com','proton.me'}
 SUSPEITOS = {'euploading.com'}   # domínios já vistos em golpe
-FALLBACK = 'getnet_nuvemshop'     # device_id quando o navegador não manda IP/aparelho
+FALLBACK = 'getnet_nuvemshop'
+NOMES_COMUNS = {'ana paula', 'ana clara', 'ana carolina', 'ana luiza', 'ana beatriz', 'maria eduarda', 'maria clara', 'maria fernanda', 'maria luiza',
+                'maria julia', 'joao pedro', 'joao vitor', 'joao gabriel', 'ana julia', 'maria alice', 'maria cecilia', 'pedro henrique'}     # device_id quando o navegador não manda IP/aparelho
 
 
 def norm(s):
@@ -99,8 +101,40 @@ def main():
             dev=hashlib.sha256(g['dev'].encode()).hexdigest()[:10] if g.get('dev') and not g['dev'].startswith(FALLBACK) else '',
             ip16='.'.join(g['ip'].split('.')[:2]) if g.get('ip') and g.get('dev') and not g['dev'].startswith(FALLBACK) else '',
             itens=[[i['produto'], i['variante'], i['qtd']] for i in it], unid=sum(i['qtd'] for i in it) or itens.get(n, {}).get('unidades') or 0,
-            veredito=ver.get(n, ''), sinais=[]))
-    P.sort(key=lambda p: p['num'])
+            veredito=ver.get(n, ''), sinais=[], tipo='pedido', ref='#' + n, tent=0))
+
+    # carrinhos abandonados: tentativas que não viraram venda
+    car = ler('carrinhos.json', {})
+    gc = ler('getnet_carrinhos.json', {})
+    for cid, c in car.items():
+        if c.get('erro') or not c.get('data'):
+            continue
+        g = gc.get(cid, {})
+        dt = datetime.fromisoformat(c['data']).astimezone(BRT)
+        uf = UFS.get((c.get('uf') or '').strip(), c.get('uf') or '')
+        tel = re.sub(r'\D', '', c.get('tel') or '')
+        if tel.startswith('55') and len(tel) >= 12:
+            tel = tel[2:]
+        ddd = tel[:2] if len(tel) >= 10 else ''
+        cpf = re.sub(r'\D', '', c.get('cpf') or '')
+        email = (c.get('email') or '').strip().lower()
+        pay = c.get('pay') or {}
+        fb = (g.get('dev') or '').startswith(FALLBACK)
+        P.append(dict(
+            num=int(cid), id=cid, data=dt.strftime('%Y-%m-%d'), hora=dt.strftime('%H:%M'), nome=(c.get('nome') or '').strip(), email=email,
+            dom=email.split('@')[-1] if '@' in email else '', tel=tel, ddd=ddd, ddd_uf=DDD.get(ddd, ''), cpf=cpf,
+            cpf_ok=cpf_valido(cpf) if cpf else None, cpf_reg=CPF_REG.get(cpf[8], []) if len(cpf) == 11 else [],
+            rua=c.get('rua') or '', bairro=c.get('bairro') or '', cidade=(c.get('cidade') or '').strip(), uf=uf, cep=c.get('cep') or '',
+            ap='', pag='Cartão' if pay.get('n') else '', parc=int(pay.get('parc') or 0) if pay.get('n') else 0, pstatus='', envio='',
+            total=float(c.get('total') or 0), disputas=0, voltou=0, bandeira=g.get('brand', ''), validade=g.get('exp', '') if g.get('exp') != '/' else '',
+            cartao=g.get('tok', ''), ip=g.get('ip', ''), aparelho=('não enviado' if fb else 'registrado') if g else '',
+            dev=hashlib.sha256(g['dev'].encode()).hexdigest()[:10] if g.get('dev') and not fb else '',
+            ip16='.'.join(g['ip'].split('.')[:2]) if g.get('ip') and not fb else '',
+            itens=[[i[0], i[1] or '', i[2]] for i in c.get('itens', [])], unid=sum(i[2] for i in c.get('itens', [])),
+            veredito=ver.get(cid, ''), sinais=[], tipo='carrinho', ref=f'carrinho {dt.strftime("%d/%m")} {(c.get("nome") or "").split(" ")[0]}',
+            tent=int(pay.get('n') or 0)))
+    corte_data = next((p['data'] for p in P if p['tipo'] == 'pedido' and p['num'] == corte), '9999')
+    P.sort(key=lambda p: (p['data'], p['hora']))
     pn = {p['num']: p for p in P}
 
     teste = {p['num'] for p in P if re.match(r'teste\b', norm(p['nome']))}
@@ -115,7 +149,9 @@ def main():
         p['sinais'].append([cod, txt, peso])
 
     for p in P:
-        if p['aparelho'] == 'não enviado' and p['num'] >= corte:
+        if p['tent']:
+            sinal(p, 'tent', f'{p["tent"]} tentativa(s) de pagamento recusada(s), sem virar venda', 2 if p['tent'] >= 3 else 1)
+        if p['aparelho'] == 'não enviado' and p['data'] >= corte_data:
             sinal(p, 'ip', 'Sem IP e sem aparelho do cliente (navegador escondeu a identificação)', 4)
         if p['dom'] in SUSPEITOS:
             sinal(p, 'dom', f'E-mail em domínio já usado em golpe (@{p["dom"]})', 4)
@@ -163,40 +199,63 @@ def main():
         for v, ps in g.items():
             nomes = {norm(p['nome']).split(' ')[0] for p in ps}
             if len(ps) > 1 and len(nomes) > 1 and not all(p['veredito'] == 'teste' for p in ps):
-                grupos.append({'tipo': rot, 'pedidos': [p['num'] for p in ps], 'nomes': sorted({p['nome'] for p in ps})})
+                grupos.append({'tipo': rot, 'pedidos': [p['num'] for p in ps], 'refs': [p['ref'] for p in ps], 'nomes': sorted({p['nome'] for p in ps})})
                 for p in ps:
-                    outros = ', '.join(f'#{o["num"]} {o["nome"].split(" ")[0]}' for o in ps if o is not p)
+                    outros = ', '.join(o['ref'] if o['tipo'] == 'carrinho' else f'#{o["num"]} {o["nome"].split(" ")[0]}' for o in ps if o is not p)
                     sinal(p, 'comp', f'Mesmo {rot} de outro pedido com nome diferente ({outros})', 3)
 
     def dois(p):
         t = norm(p['nome']).replace('sara ', 'sarah ').split()
-        return ' '.join(t[:2]) if len(t) >= 2 else ''
+        r = ' '.join(t[:2]) if len(t) >= 2 else ''
+        return '' if r in NOMES_COMUNS else r
     for p in P:
         for o in P:
             if o is p or p['veredito'] == 'teste' or not dois(p) or dois(p) != dois(o) or p['cpf'] == o['cpf']:
                 continue
             if abs((datetime.fromisoformat(o['data']) - datetime.fromisoformat(p['data'])).days) <= 30:
-                sinal(p, 'nome2', f'Nome parecido com outro pedido, com CPF diferente (#{o["num"]} {o["nome"]}, {o["cidade"]})', 2)
+                sinal(p, 'nome2', f'Nome parecido com outro pedido, com CPF diferente ({o["ref"]}: {o["nome"]}, {o["cidade"]})', 2)
 
     # ligação com pedido já marcado como golpe
-    golpe = [p for p in P if p['veredito'] == 'golpe']
+    golpe = [p for p in P if p['veredito'] == 'golpe' or (p['tipo'] == 'carrinho' and (p['dom'] in SUSPEITOS or (p['aparelho'] == 'não enviado' and p['data'] >= corte_data)))]
     for p in P:
-        if p['veredito'] == 'golpe':
+        if p in golpe:
             continue
         lig = []
         for gp in golpe:
             for k, (rot, f) in chaves.items():
                 if f(p) and f(p) == f(gp):
-                    lig.append(f'{rot} do #{gp["num"]}')
+                    lig.append(f'{rot} do {gp["ref"]}')
             if p['dom'] and p['dom'] == gp['dom'] and p['dom'] not in COMUNS:
-                lig.append(f'domínio de e-mail do #{gp["num"]}')
+                lig.append(f'domínio de e-mail do {gp["ref"]}')
         prods = {i[0] for i in p['itens']}
         for gp in golpe:
             com = prods & {i[0] for i in gp['itens']}
             if len(com) >= 3 and len(com) / len(prods | {i[0] for i in gp['itens']}) >= 0.3:
-                lig.append(f'carrinho parecido com o #{gp["num"]} ({len(com)} produtos iguais)')
+                lig.append(f'produtos parecidos com o {gp["ref"]} ({len(com)} produtos iguais)')
         if lig:
             sinal(p, 'golpe', 'Ligado a golpe confirmado: ' + '; '.join(sorted(set(lig))), 4)
+
+    # tentativas recusadas da mesma pessoa antes de uma compra
+    for p in P:
+        if p['tipo'] != 'pedido':
+            continue
+        ant = [c for c in P if c['tipo'] == 'carrinho' and c['tent'] and c['data'] <= p['data']
+               and ((c['email'] and c['email'] == p['email']) or (c['cpf'] and c['cpf'] == p['cpf']) or norm(c['nome']) == norm(p['nome'])
+                    or (c['ip'] and c['dev'] and c['ip'] == p['ip']))]
+        if ant:
+            n = sum(c['tent'] for c in ant)
+            sinal(p, 'antes', f'Antes da compra: {n} tentativa(s) recusada(s) em {len(ant)} carrinho(s) ({", ".join(c["ref"] + " · " + c["nome"] for c in ant)})', 2 if n >= 3 else 1)
+
+    # lote de cartões: mesma bandeira + validade usada em golpe / tentativas suspeitas
+    forte = [p for p in P if p['bandeira'] and p['validade'] and (p['veredito'] == 'golpe' or p['dom'] in SUSPEITOS or (p['aparelho'] == 'não enviado' and p['data'] >= corte_data))]
+    lote = defaultdict(set)
+    for p in forte:
+        lote[(p['bandeira'], p['validade'])].add(p['ref'])
+    for p in P:
+        k = (p['bandeira'], p['validade'])
+        outros = lote.get(k, set()) - {p['ref']}
+        if len(outros) >= 2:
+            sinal(p, 'lote', f'Cartão {k[0]} com validade {k[1]}, a mesma de {len(outros)} tentativas/pedidos de golpe (lote de cartões)', 2)
 
     def pontos(p):
         return sum(s[2] for s in p['sinais'])
@@ -213,7 +272,7 @@ def main():
                 continue
             if abs((datetime.fromisoformat(o['data']) - datetime.fromisoformat(p['data'])).days) <= 30 and (pontos(o) >= 2 or o['veredito'] == 'golpe'):
                 if not any(s[0] == 'cid' for s in p['sinais']):
-                    sinal(p, 'cid', f'Outro pedido suspeito na mesma cidade pequena em até 30 dias (#{o["num"]} {o["nome"].split(" ")[0]})', 1)
+                    sinal(p, 'cid', f'Outro pedido suspeito na mesma cidade pequena em até 30 dias ({o["ref"] if o["tipo"] == "carrinho" else o["ref"] + " " + o["nome"].split(" ")[0]})', 1)
 
     for p in P:
         p['pontos'] = pontos(p)
@@ -233,10 +292,10 @@ def main():
             p['risco'] = 'Sem sinais'
 
     out = {'gerado': datetime.now(BRT).strftime('%d/%m/%Y %H:%M'), 'corte_ip': corte, 'pedidos': P, 'grupos': grupos,
-           'ultimo': P[-1]['num'] if P else None}
+           'ultimo': max((p['num'] for p in P if p['tipo'] == 'pedido'), default=None)}
     (AQUI / 'dados_local.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    alto = [p['num'] for p in P if p['risco'] in ('Alto', 'Golpe')]
-    print(f'{len(P)} pedidos · alto/golpe: {alto} · médio: {[p["num"] for p in P if p["risco"] == "Médio"]} · grupos: {len(grupos)}')
+    alto = [p['ref'] for p in P if p['risco'] in ('Alto', 'Golpe')]
+    print(f'{len(P)} pedidos · alto/golpe: {alto} · médio: {[p["ref"] for p in P if p["risco"] == "Médio"]} · grupos: {len(grupos)}')
     if '--cifrar' in sys.argv:
         subprocess.run(['node', str(AQUI / 'cripto.mjs'), 'cifrar', str(AQUI / 'dados_local.json'), str(AQUI / 'dados.enc.json')], check=True)
 

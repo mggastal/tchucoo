@@ -100,6 +100,7 @@ footer .gm b{font-family:Montserrat,Inter;font-weight:800;color:var(--ink2);lett
   <div class="top-tt"><b>Antifraude</b><span id="frescor"></span></div>
   <div class="ctrl">
     <div class="seg" id="per"><button data-p="7">7 dias</button><button data-p="30">30 dias</button><button data-p="mes">Este mês</button><button data-p="tudo" class="on">Tudo</button></div>
+    <div class="seg" id="tp"><button data-t="tudo" class="on">Pedidos + carrinhos</button><button data-t="pedido">Só pedidos</button><button data-t="carrinho">Só carrinhos</button></div>
     <div class="seg" id="pg"><button data-g="todos" class="on">Todos</button><button data-g="Cartão">Cartão</button><button data-g="Pix">Pix</button></div>
     <a class="btn" href="#comparar">Comparar</a> <a class="btn" href="../">Painel de vendas</a>
     <button class="btn" id="sair" hidden>Sair</button>
@@ -108,8 +109,8 @@ footer .gm b{font-family:Montserrat,Inter;font-weight:800;color:var(--ink2);lett
 
 <main>
 <section>
-  <h2>Pedidos e risco</h2>
-  <div class="sub">Cada pedido ganha pontos por sinal suspeito (explicados no fim da página). Clique numa linha para ver tudo do pedido. Pedido Pix não tem risco de contestação: o dinheiro já caiu.</div>
+  <h2>Pedidos, tentativas e risco</h2>
+  <div class="sub">Cada pedido ganha pontos por sinal suspeito (explicados no fim da página). Clique numa linha para ver tudo do pedido. Pedido Pix não tem risco de contestação: o dinheiro já caiu. Os carrinhos abandonados (últimos 30 dias, guardados pela Nuvemshop) mostram quem tentou pagar e teve o cartão recusado.</div>
   <div class="kpis" id="kpis"></div>
   <div class="card">
     <div class="barra"><input class="search" id="busca" placeholder="Buscar pedido, nome, e-mail, CPF, cidade, IP…"><span class="mut" id="cont"></span></div>
@@ -147,6 +148,8 @@ footer .gm b{font-family:Montserrat,Inter;font-weight:800;color:var(--ink2);lett
     <li><b>Nome parecido com outro pedido e CPF diferente, em até 30 dias (2 pts).</b></li>
     <li><b>Outro pedido suspeito na mesma cidade, em cidade com até 3 pedidos na loja, em até 30 dias (1 pt).</b></li>
     <li><b>Contestação registrada (5 pts).</b></li>
+    <li><b>Tentativas recusadas (1 pt, 2 pts se 3 ou mais):</b> carrinho em que o cartão foi recusado e a compra não aconteceu. Nos pedidos: tentativas recusadas da mesma pessoa (mesmo e-mail, CPF, nome ou IP) antes da compra.</li>
+    <li><b>Lote de cartões (2 pts):</b> cartão com a mesma bandeira e validade usada em 2 ou mais golpes ou tentativas de golpe. Golpistas compram listas de cartões que costumam ter validades repetidas.</li>
     <li><b>Risco:</b> 5+ pontos = Alto · 3 a 4 = Médio · 1 a 2 = Baixo. "Golpe" e "Confirmado ok" são decisões manuais; "Teste da loja" são os pedidos de teste (nome Teste ou mesmo CPF deles). Os pontos são um alerta para conferir, não uma prova.</li>
   </ul></div>
 </section>
@@ -163,19 +166,19 @@ const dBR = s => s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4);
 const fCPF = c => c && c.length===11 ? c.slice(0,3)+'.'+c.slice(3,6)+'.'+c.slice(6,9)+'-'+c.slice(9) : (c||'');
 const fTel = t => t ? '('+t.slice(0,2)+') '+t.slice(2) : '';
 const ORD = {'Golpe':0,'Alto':1,'Médio':2,'Baixo':3,'Sem sinais':4,'Confirmado ok':5,'Teste da loja':6};
-let D, S = {per:'tudo', pg:'todos', risco:null, ord:{k:'num', asc:false}};
+let D, S = {tp:'tudo', per:'tudo', pg:'todos', risco:null, ord:{k:'num', asc:false}};
 
 function filtrados(){
   const ult = D.pedidos.length ? D.pedidos[D.pedidos.length-1].data : '';
   const ini = S.per==='tudo' ? '' : S.per==='mes' ? ult.slice(0,8)+'01' : (() => { const d=new Date(ult+'T12:00'); d.setDate(d.getDate()-(+S.per-1)); return d.toISOString().slice(0,10); })();
   const q = ($('#busca').value||'').toLowerCase().replace(/[.\-()\s]/g,'');
-  return D.pedidos.filter(p => p.data>=ini && (S.pg==='todos'||p.pag===S.pg)).filter(p => !S.risco || (S.risco==='alto' ? ['Golpe','Alto'].includes(p.risco) : S.risco==='Sem sinais' ? ['Sem sinais','Confirmado ok','Teste da loja'].includes(p.risco) : p.risco===S.risco))
+  return D.pedidos.filter(p => p.data>=ini && (S.tp==='tudo'||p.tipo===S.tp) && (S.pg==='todos'||p.pag===S.pg)).filter(p => !S.risco || (S.risco==='alto' ? ['Golpe','Alto'].includes(p.risco) : S.risco==='Sem sinais' ? ['Sem sinais','Confirmado ok','Teste da loja'].includes(p.risco) : p.risco===S.risco))
     .filter(p => !q || [ '#'+p.num, p.nome, p.email, p.cpf, p.tel, p.cidade, p.uf, p.ip, p.cartao ].join(' ').toLowerCase().replace(/[.\-()\s]/g,'').includes(q));
 }
 function kpis(base){
   const c = r => base.filter(p => r(p));
   const soma = a => a.reduce((s,p)=>s+p.total,0);
-  const K = [['Pedidos', base, null, ''], ['Golpe / alto risco', c(p=>['Golpe','Alto'].includes(p.risco)), 'alto', 'k-alto'],
+  const K = [[S.tp==='carrinho'?'Carrinhos':S.tp==='pedido'?'Pedidos':'Pedidos e carrinhos', base, null, ''], ['Golpe / alto risco', c(p=>['Golpe','Alto'].includes(p.risco)), 'alto', 'k-alto'],
     ['Médio risco', c(p=>p.risco==='Médio'), 'Médio', 'k-medio'], ['Baixo risco', c(p=>p.risco==='Baixo'), 'Baixo', 'k-baixo'], ['Sem sinais', c(p=>['Sem sinais','Confirmado ok','Teste da loja'].includes(p.risco)), 'Sem sinais', '']];
   $('#kpis').innerHTML = K.map(([t,a,r,cl]) => `<div class="kpi ${cl} ${S.risco===r&&r?'on':''}" data-r="${r||''}"><div class="kl">${t}</div><div class="kv">${a.length}</div><div class="kd">${brl(soma(a))}</div></div>`).join('');
   document.querySelectorAll('.kpi').forEach(k => k.onclick = () => { const r=k.dataset.r||null; S.risco = S.risco===r ? null : r; desenhar(); });
@@ -183,15 +186,15 @@ function kpis(base){
 const SEL = new Set();
 const COLS = [
   ['sel','✓', p=>`<input type="checkbox" class="sel" data-s="${p.num}" ${SEL.has(p.num)?'checked':''}>`, p=>SEL.has(p.num)?1:0],
-  ['num','Pedido', p=>`<b>#${p.num}</b><div class="mut">${dBR(p.data)} ${p.hora}</div>`, p=>p.num],
+  ['num','Pedido', p=>p.tipo==='carrinho'?`<b style="color:var(--amb)">Carrinho</b><div class="mut">${dBR(p.data)} ${p.hora}</div>`:`<b>#${p.num}</b><div class="mut">${dBR(p.data)} ${p.hora}</div>`, p=>p.data+p.hora],
   ['risco','Risco', p=>`<span class="tag r-${p.risco.split(' ')[0]}">${p.risco}</span>${p.pontos?`<div class="mut">${p.pontos} pts</div>`:''}`, p=>ORD[p.risco]*100-p.pontos],
   ['nome','Cliente', p=>esc(p.nome)+`<div class="mut">${esc(p.cidade)} / ${p.uf}</div>`, p=>p.nome],
   ['email','E-mail', p=>`<span class="${p.sinais.some(s=>['dom','serie','mail'].includes(s[0]))?'bad':''}">${esc(p.email)}</span>`, p=>p.email, 'mail'],
   ['tel','Telefone', p=>p.tel?`<span class="${p.ddd_uf&&p.ddd_uf!==p.uf?'bad':''}">${fTel(p.tel)}</span>`:'<span class="mut">sem</span>', p=>p.tel],
   ['cpf','CPF', p=>fCPF(p.cpf)+(p.cpf_reg.length?`<div class="mut ${p.uf&&!p.cpf_reg.includes(p.uf)?'bad':''}">emitido ${p.cpf_reg.join('/')}</div>`:''), p=>p.cpf],
-  ['pag','Pagamento', p=>p.pag==='Pix'?'<span class="tag pix">Pix</span>':`${p.bandeira||'Cartão'} <b>${p.parc}x</b>`+(p.validade&&p.validade!=='/'?`<div class="mut">val. ${p.validade}</div>`:''), p=>p.pag+p.parc],
+  ['pag','Pagamento', p=>p.tipo==='carrinho'?(p.tent?`<span class="bad">${p.tent} tentativa${p.tent>1?'s':''} recusada${p.tent>1?'s':''}</span>`+(p.bandeira?`<div class="mut">${p.bandeira} val. ${p.validade}</div>`:''):'<span class="mut">não tentou pagar</span>'):p.pag==='Pix'?'<span class="tag pix">Pix</span>':`${p.bandeira||'Cartão'} <b>${p.parc}x</b>`+(p.validade&&p.validade!=='/'?`<div class="mut">val. ${p.validade}</div>`:''), p=>p.pag+p.parc],
   ['total','Total', p=>brl(p.total)+`<div class="mut">${p.unid} un.</div>`, p=>p.total, 'n'],
-  ['ip','IP / aparelho', p=>p.pag==='Pix'?'<span class="mut">Pix não registra</span>':(p.aparelho==='registrado'?`${p.ip}<div class="mut">${p.ap}</div>`:p.aparelho==='não enviado'?`<span class="${p.num>=D.corte_ip?'bad':'mut'}">não enviado</span><div class="mut">${p.ap}</div>`:`<span class="mut">sem log</span><div class="mut">${p.ap}</div>`), p=>p.ip],
+  ['ip','IP / aparelho', p=>p.tipo==='carrinho'&&!p.aparelho?'<span class="mut">–</span>':p.pag==='Pix'?'<span class="mut">Pix não registra</span>':(p.aparelho==='registrado'?`${p.ip}<div class="mut">${p.ap}</div>`:p.aparelho==='não enviado'?`<span class="${p.data>=D.corte_data?'bad':'mut'}">não enviado</span><div class="mut">${p.ap}</div>`:`<span class="mut">sem log</span><div class="mut">${p.ap}</div>`), p=>p.ip],
   ['sinais','Sinais', p=>`<div class="chips">${p.sinais.map(s=>`<span class="p${Math.min(s[2],3)}">${esc(s[1].split(' (')[0].split(':')[0])}</span>`).join('')}</div>`, p=>p.pontos],
 ];
 function tabela(L){
@@ -202,20 +205,20 @@ function tabela(L){
   document.querySelectorAll('#tab th').forEach(th => th.onclick = () => { const k=th.dataset.k; S.ord = {k, asc: S.ord.k===k ? !S.ord.asc : ['nome','email'].includes(k)}; desenhar(); });
   document.querySelectorAll('#tab tbody tr').forEach(tr => tr.onclick = e => { if (e.target.classList.contains('sel')) return; detalhe(+tr.dataset.n); });
   document.querySelectorAll('#tab .sel').forEach(c => c.onchange = () => { c.checked ? SEL.add(+c.dataset.s) : SEL.delete(+c.dataset.s); comparar(); });
-  $('#cont').textContent = L.length + ' pedidos';
+  $('#cont').textContent = L.length + ' linhas';
 }
 function detalhe(n){
   const p = D.pedidos.find(x=>x.num===n);
   const L = [['Data', dBR(p.data)+' '+p.hora], ['Cliente', esc(p.nome)], ['E-mail', esc(p.email)+(p.voltou?' <span class="bad">(e-mails voltaram)</span>':'')], ['Telefone', p.tel?fTel(p.tel)+(p.ddd_uf?` · DDD de ${p.ddd_uf}`:''):'não informado'],
     ['CPF', fCPF(p.cpf)+(p.cpf_ok===false?' <span class="bad">inválido</span>':'')+(p.cpf_reg.length?` · emitido em ${p.cpf_reg.join('/')}`:'')], ['Endereço', esc([p.rua,p.bairro].filter(Boolean).join(' · '))+`<br>${esc(p.cidade)} / ${p.uf} · CEP ${esc(p.cep)}`],
-    ['Comprou pelo', p.ap||'–'], ['Pagamento', p.pag==='Pix'?'Pix':`Cartão ${p.bandeira} em ${p.parc}x`+(p.validade&&p.validade!=='/'?` · validade ${p.validade}`:'')+(p.cartao?` · cartão ${p.cartao}`:'')],
+    ['Comprou pelo', p.ap||'–'], ...(p.tipo==='carrinho'?[['Tentativas', p.tent?p.tent+' recusada(s)':'não tentou pagar']]:[]), ['Pagamento', p.pag==='Pix'?'Pix':`Cartão ${p.bandeira} em ${p.parc}x`+(p.validade&&p.validade!=='/'?` · validade ${p.validade}`:'')+(p.cartao?` · cartão ${p.cartao}`:'')],
     ['IP', p.pag==='Pix'?'Pix não registra IP':(p.ip?(p.aparelho==='registrado'?p.ip:p.ip+' (servidor da integração, não é o cliente)'):'sem log')], ['Aparelho', p.pag==='Pix'?'Pix não registra':p.aparelho],
     ['Total', brl(p.total)+` · ${p.unid} unidades`], ['Envio', esc(p.envio)||'–'], ['Contestações', p.disputas||'nenhuma']];
-  $('#detPn').innerHTML = `<button class="btn x" onclick="det.classList.remove('on')">Fechar</button><h3>#${p.num} · <span class="tag r-${p.risco.split(' ')[0]}">${p.risco}</span></h3><div class="mut">${p.pontos} pontos</div>
+  $('#detPn').innerHTML = `<button class="btn x" onclick="det.classList.remove('on')">Fechar</button><h3>${p.tipo==='carrinho'?'Carrinho abandonado':'#'+p.num} · <span class="tag r-${p.risco.split(' ')[0]}">${p.risco}</span></h3><div class="mut">${p.pontos} pontos</div>
     <dl>${L.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
     <b>Sinais</b>${p.sinais.length?'<ul>'+p.sinais.map(s=>`<li>${esc(s[1])} <span class="mut">(${s[2]} pt${s[2]>1?'s':''})</span></li>`).join('')+'</ul>':'<p class="mut">Nenhum.</p>'}
     <b>Produtos</b>${p.itens.length?'<ul>'+p.itens.map(i=>`<li>${i[2]>1?i[2]+'× ':''}${esc(i[0].toLowerCase())}${i[1]&&i[1]!=='Único'?' ('+esc(i[1])+')':''}</li>`).join('')+'</ul>':'<p class="mut">Sem detalhe dos produtos.</p>'}
-    <p style="margin-top:12px"><a class="btn" target="_blank" href="https://tchucoo.lojavirtualnuvem.com.br/admin/orders/${p.id}">Abrir na Nuvemshop</a></p>`;
+    <p style="margin-top:12px"><a class="btn" target="_blank" href="https://tchucoo.lojavirtualnuvem.com.br/admin/${p.tipo==='carrinho'?'abandoned-carts':'orders'}/${p.id}">Abrir na Nuvemshop</a></p>`;
   det.classList.add('on');
 }
 det.onclick = e => { if(e.target===det) det.classList.remove('on'); };
@@ -258,18 +261,18 @@ function coincide(a,b){
   return c;
 }
 function comparar(){
-  const L = [...SEL].sort((a,b)=>a-b).map(n=>D.pedidos.find(p=>p.num===n)).filter(Boolean);
+  const L = D.pedidos.filter(p=>SEL.has(p.num));
   $('#selCont').textContent = L.length ? L.length+' pedidos selecionados' : 'nenhum pedido selecionado';
   const pares = [];
   for (let i=0;i<L.length;i++) for (let j=i+1;j<L.length;j++) { const c = coincide(L[i],L[j]); pares.push([L[i],L[j],c,c.reduce((s,x)=>s+x[1],0)]); }
   pares.sort((a,b)=>b[3]-a[3]);
-  $('#pares').innerHTML = L.length<2 ? '<span class="mut">Selecione 2 ou mais pedidos.</span>' : pares.slice(0,60).map(([a,b,c,s])=>`<div class="par"><b class="f">#${a.num} × #${b.num}</b> <span class="mut">${esc(a.nome)} (${esc(a.cidade)}/${a.uf}) × ${esc(b.nome)} (${esc(b.cidade)}/${b.uf}) · peso ${s}</span><div class="chips">${c.length?c.map(x=>`<span class="${x[1]>1?'p3':''}">${esc(x[0])}</span>`).join(''):'<span style="background:#eee;color:#888">nada em comum</span>'}</div></div>`).join('') + (pares.length>60?`<div class="mut">+${pares.length-60} pares com menos coisas em comum</div>`:'');
+  $('#pares').innerHTML = L.length<2 ? '<span class="mut">Selecione 2 ou mais pedidos.</span>' : pares.slice(0,60).map(([a,b,c,s])=>`<div class="par"><b class="f">${a.ref} × ${b.ref}</b> <span class="mut">${esc(a.nome)} (${esc(a.cidade)}/${a.uf}) × ${esc(b.nome)} (${esc(b.cidade)}/${b.uf}) · peso ${s}</span><div class="chips">${c.length?c.map(x=>`<span class="${x[1]>1?'p3':''}">${esc(x[0])}</span>`).join(''):'<span style="background:#eee;color:#888">nada em comum</span>'}</div></div>`).join('') + (pares.length>60?`<div class="mut">+${pares.length-60} pares com menos coisas em comum</div>`:'');
   const F = [['Risco',p=>p.risco+(p.pontos?' · '+p.pontos+' pts':'')],['Data',p=>dBR(p.data)+' '+p.hora],['Nome',p=>p.nome],['E-mail',p=>p.email],['Domínio',p=>p.dom],['Telefone',p=>fTel(p.tel)],['DDD',p=>p.ddd?p.ddd+' ('+p.ddd_uf+')':''],
     ['CPF',p=>fCPF(p.cpf)],['CPF emitido',p=>p.cpf_reg.join('/')],['Rua',p=>p.rua],['Bairro',p=>p.bairro],['Cidade',p=>p.cidade+' / '+p.uf],['CEP',p=>p.cep],['Aparelho',p=>p.ap],
     ['Pagamento',p=>p.pag==='Pix'?'Pix':p.pag+' '+p.parc+'x'],['Bandeira',p=>p.bandeira],['Validade',p=>p.validade&&p.validade!=='/'?p.validade:''],['Cartão (código)',p=>p.cartao],['IP',p=>p.ip],['Faixa IP',p=>p.ip16?p.ip16+'.x':''],['Aparelho (código)',p=>p.dev||(p.aparelho||'')],
     ['Total',p=>brl(p.total)],['Unidades',p=>p.unid],['Envio',p=>p.envio],['Produtos',p=>p.itens.map(i=>i[0].toLowerCase()+(i[1]&&i[1]!=='Único'?' ('+i[1]+')':'')).join('<br>')]];
   const rot = new Set(['Risco','Data','Total','Unidades','Envio','Produtos']);
-  $('#lado').innerHTML = !L.length ? '' : '<thead><tr><th></th>'+L.map(p=>`<th>#${p.num}</th>`).join('')+'</tr></thead><tbody>'+F.map(([k,f])=>{
+  $('#lado').innerHTML = !L.length ? '' : '<thead><tr><th></th>'+L.map(p=>`<th>${p.ref}</th>`).join('')+'</tr></thead><tbody>'+F.map(([k,f])=>{
     const v = L.map(p=>String(f(p)??'')); const cnt = {}; v.forEach(x=>{ if(x) cnt[norm(x)]=(cnt[norm(x)]||0)+1; });
     return `<tr><td>${k}</td>`+v.map(x=>`<td class="${!rot.has(k)&&x&&cnt[norm(x)]>1?'rep':''}">${k==='Produtos'?x:esc(x)}</td>`).join('')+'</tr>';
   }).join('')+'</tbody>';
@@ -283,17 +286,18 @@ function desenhar(){
 function iniciar(dados){
   D = dados;
   $('#frescor').textContent = `Até o pedido #${D.ultimo} · atualizado ${D.gerado}`;
-  const c = D.pedidos.find(p=>p.num===D.corte_ip); $('#corteTxt').textContent = c ? `o pedido #${c.num} (${dBR(c.data)})` : 'novembro';
-  $('#grupos').innerHTML = D.grupos.length ? D.grupos.map(g=>`<div class="grp"><b>Mesmo ${g.tipo}</b> em ${g.pedidos.map(n=>`<a href="#" data-n="${n}">#${n}</a>`).join(', ')}: ${g.nomes.map(esc).join(' · ')}</div>`).join('') : '<span class="mut">Nenhuma conexão encontrada.</span>';
+  const c = D.pedidos.find(p=>p.tipo==='pedido'&&p.num===D.corte_ip); D.corte_data = c ? c.data : '9999'; $('#corteTxt').textContent = c ? `o pedido #${c.num} (${dBR(c.data)})` : 'novembro';
+  $('#grupos').innerHTML = D.grupos.length ? D.grupos.map(g=>`<div class="grp"><b>Mesmo ${g.tipo}</b> em ${g.pedidos.map((n,i)=>`<a href="#" data-n="${n}">${esc(g.refs[i])}</a>`).join(', ')}: ${g.nomes.map(esc).join(' · ')}</div>`).join('') : '<span class="mut">Nenhuma conexão encontrada.</span>';
   document.querySelectorAll('#grupos a').forEach(a => a.onclick = e => { e.preventDefault(); detalhe(+a.dataset.n); });
   document.querySelectorAll('#per button').forEach(b => b.onclick = () => { S.per=b.dataset.p; document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x===b)); desenhar(); });
+  document.querySelectorAll('#tp button').forEach(b => b.onclick = () => { S.tp=b.dataset.t; document.querySelectorAll('#tp button').forEach(x=>x.classList.toggle('on',x===b)); desenhar(); });
   document.querySelectorAll('#pg button').forEach(b => b.onclick = () => { S.pg=b.dataset.g; document.querySelectorAll('#pg button').forEach(x=>x.classList.toggle('on',x===b)); desenhar(); });
   $('#busca').oninput = desenhar;
   document.querySelectorAll('#atalhos button').forEach(b => b.onclick = () => { const a=b.dataset.a; SEL.clear();
     if (a!=='limpar') D.pedidos.filter(p => a==='golpe' ? p.risco==='Golpe' : ['Golpe','Alto','Médio'].includes(p.risco)).forEach(p=>SEL.add(p.num));
     comparar(); });
   $('#addN').onchange = () => { $('#addN').value.split(/[^0-9]+/).filter(Boolean).forEach(n=>SEL.add(+n)); $('#addN').value=''; comparar(); };
-  D.pedidos.filter(p => ['Golpe','Alto','Médio'].includes(p.risco)).forEach(p=>SEL.add(p.num));
+  D.pedidos.filter(p => p.risco==='Golpe' || (p.tipo==='pedido' && ['Alto','Médio'].includes(p.risco))).forEach(p=>SEL.add(p.num));
   comparar();
   $('#carregando').hidden = true; $('#porta').hidden = true; $('#app').hidden = false;
   desenhar();
