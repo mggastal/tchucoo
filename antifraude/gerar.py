@@ -51,6 +51,26 @@ def brl(v):
     return 'R$ ' + f'{v:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
 
 
+def nome_no_email(toks, local):
+    """E-mail tem relação com o nome? Tolerante: letras repetidas, pedaço do nome em qualquer posição, iniciais."""
+    col = lambda x: re.sub(r'(.)\1+', r'\1', x)
+    loc = col(local)
+    for t in toks:
+        t = col(t)
+        if len(t) <= 4 and t in loc:
+            return True
+        if any(t[i:i + 4] in loc for i in range(len(t) - 3)):
+            return True
+    apel = {'eduarda': 'duda', 'luisa': 'malu', 'luiza': 'malu', 'andrea': 'dede', 'jose': 'ze', 'francisco': 'chico', 'antonio': 'tonho',
+            'rafaela': 'rafa', 'gabriela': 'gabi', 'isabela': 'bela', 'fernanda': 'nanda', 'marcela': 'cela', 'roberto': 'beto', 'alberto': 'beto'}
+    if any(apel.get(t) and apel[t] in loc for t in toks):
+        return True
+    if loc.startswith(col(toks[0])[:2]):            # iniciais do primeiro nome: maaugusto -> Matheus
+        return True
+    ini = ''.join(t[0] for t in toks)
+    return len(ini) >= 2 and loc.startswith(ini[:2])  # iniciais do nome completo
+
+
 def cpf_valido(c):
     d = [int(x) for x in c if x.isdigit()]
     if len(d) != 11 or len(set(d)) == 1:
@@ -159,7 +179,9 @@ def main():
             sinal(p, 'dom', f'E-mail em domínio pouco comum (@{p["dom"]})', 1)
         toks = [t for t in re.split(r'[^a-z]+', norm(p['nome'])) if len(t) >= 3 and t not in ('dos', 'das', 'de', 'da', 'do')]
         local = re.sub(r'[^a-z]', '', norm(p['email'].split('@')[0]))
-        if toks and local and not any(t[:4] in local for t in toks):
+        if p['dom'] and p['dom'] not in COMUNS:   # nome no domínio próprio: contato@anajuliatashiro.com.br
+            local += re.sub(r'[^a-z]', '', norm(p['dom'].split('.')[0]))
+        if toks and local and not nome_no_email(toks, local):
             sinal(p, 'mail', 'E-mail não tem relação com o nome', 1)
         if re.search(r'[a-z]{3,}\d{3,}$', norm(p['email'].split('@')[0])) and p['dom'] not in COMUNS:
             sinal(p, 'serie', 'E-mail no formato nome + números, em domínio estranho (cara de e-mail criado em série)', 1)
