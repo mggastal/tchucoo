@@ -9,7 +9,7 @@ Também lê ../pedidos.json (itens de cada pedido).
 Saída: antifraude/dados_local.json (gitignored) -> cifrado com `node cripto.mjs cifrar` em dados.enc.json.
 Uso: python3 antifraude/gerar.py [--cifrar]
 """
-import json, re, sys, subprocess, unicodedata
+import hashlib, json, re, sys, subprocess, unicodedata
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -96,6 +96,8 @@ def main():
             disputas=a.get('disputas') or 0, voltou=a.get('voltou') if isinstance(a.get('voltou'), int) else 0,
             bandeira=g.get('brand', ''), validade=g.get('exp', ''), cartao=g.get('tok', ''), ip=g.get('ip', ''),
             aparelho=('sem log' if not g else ('não enviado' if (g.get('dev') or '').startswith(FALLBACK) else 'registrado')) if not pix else '',
+            dev=hashlib.sha256(g['dev'].encode()).hexdigest()[:10] if g.get('dev') and not g['dev'].startswith(FALLBACK) else '',
+            ip16='.'.join(g['ip'].split('.')[:2]) if g.get('ip') and g.get('dev') and not g['dev'].startswith(FALLBACK) else '',
             itens=[[i['produto'], i['variante'], i['qtd']] for i in it], unid=sum(i['qtd'] for i in it) or itens.get(n, {}).get('unidades') or 0,
             veredito=ver.get(n, ''), sinais=[]))
     P.sort(key=lambda p: p['num'])
@@ -149,6 +151,7 @@ def main():
     # mesmo dado com nomes diferentes (e-mail, telefone, CPF, cartão, endereço)
     chaves = {'email': ('e-mail', lambda p: p['email']), 'tel': ('telefone', lambda p: p['tel'] if len(p['tel']) >= 10 else ''),
               'cpf': ('CPF', lambda p: p['cpf'] if len(p['cpf']) == 11 else ''), 'cartao': ('cartão', lambda p: p['cartao']),
+              'dev': ('aparelho', lambda p: p['dev']), 'ip': ('IP', lambda p: p['ip'] if p['dev'] else ''),
               'end': ('endereço', lambda p: re.sub(r'[^a-z0-9]', '', norm(','.join(p['rua'].split(',')[:2]) + p['cidade'])) if p['rua'] else '')}
     grupos = []
     for k, (rot, f) in chaves.items():
@@ -187,6 +190,11 @@ def main():
                     lig.append(f'{rot} do #{gp["num"]}')
             if p['dom'] and p['dom'] == gp['dom'] and p['dom'] not in COMUNS:
                 lig.append(f'domínio de e-mail do #{gp["num"]}')
+        prods = {i[0] for i in p['itens']}
+        for gp in golpe:
+            com = prods & {i[0] for i in gp['itens']}
+            if len(com) >= 3 and len(com) / len(prods | {i[0] for i in gp['itens']}) >= 0.3:
+                lig.append(f'carrinho parecido com o #{gp["num"]} ({len(com)} produtos iguais)')
         if lig:
             sinal(p, 'golpe', 'Ligado a golpe confirmado: ' + '; '.join(sorted(set(lig))), 4)
 

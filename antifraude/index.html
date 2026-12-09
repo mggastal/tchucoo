@@ -64,6 +64,11 @@ td.mail{word-break:break-all;min-width:140px}
 #det ul{padding-left:18px;margin:6px 0} #det li{margin:4px 0}
 #det .x{float:right}
 .grp{border-top:1px solid var(--line);padding:9px 0;font-size:13px}
+.sel{width:16px;height:16px;cursor:pointer}
+#lado td,#lado th{min-width:150px;font-size:12px} #lado th:first-child,#lado td:first-child{min-width:110px;position:sticky;left:0;background:var(--paper);color:var(--muted);font-weight:600}
+#lado td.rep{background:#FCE9C8}
+.par{border-top:1px solid var(--line);padding:9px 0;font-size:13px} .par b.f{font-size:15px}
+.par .chips span{background:var(--ambbg);color:var(--amb)} .par .chips span.p3{background:var(--redbg);color:var(--red)}
 .como li{margin:6px 0} .como{padding-left:18px;font-size:13px;color:var(--ink2)}
 #porta,#carregando{max-width:380px;margin:90px auto;text-align:center}
 #porta form{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px}
@@ -96,7 +101,7 @@ footer .gm b{font-family:Montserrat,Inter;font-weight:800;color:var(--ink2);lett
   <div class="ctrl">
     <div class="seg" id="per"><button data-p="7">7 dias</button><button data-p="30">30 dias</button><button data-p="mes">Este mês</button><button data-p="tudo" class="on">Tudo</button></div>
     <div class="seg" id="pg"><button data-g="todos" class="on">Todos</button><button data-g="Cartão">Cartão</button><button data-g="Pix">Pix</button></div>
-    <a class="btn" href="../">Painel de vendas</a>
+    <a class="btn" href="#comparar">Comparar</a> <a class="btn" href="../">Painel de vendas</a>
     <button class="btn" id="sair" hidden>Sair</button>
   </div>
 </div></header>
@@ -110,6 +115,14 @@ footer .gm b{font-family:Montserrat,Inter;font-weight:800;color:var(--ink2);lett
     <div class="barra"><input class="search" id="busca" placeholder="Buscar pedido, nome, e-mail, CPF, cidade, IP…"><span class="mut" id="cont"></span></div>
     <div style="max-height:70vh;overflow:auto"><table id="tab"></table></div>
   </div>
+</section>
+
+<section id="comparar">
+  <h2>Comparar pedidos</h2>
+  <div class="sub">Marque pedidos na tabela (caixinha da 1ª coluna) ou use um atalho. Em cima, tudo o que cada par tem em comum; embaixo, os pedidos lado a lado, com destaque no que se repete.</div>
+  <div class="barra"><div class="seg" id="atalhos"><button data-a="golpe">Golpes</button><button data-a="susp">Golpes + alto + médio</button><button data-a="limpar">Limpar</button></div><input class="search" id="addN" placeholder="Adicionar pedidos: 298 303 332" style="width:240px"><span class="mut" id="selCont"></span></div>
+  <div class="card" style="margin-bottom:12px"><div id="pares"></div></div>
+  <div class="card"><div style="overflow:auto;max-height:80vh"><table id="lado"></table></div></div>
 </section>
 
 <section>
@@ -167,7 +180,9 @@ function kpis(base){
   $('#kpis').innerHTML = K.map(([t,a,r,cl]) => `<div class="kpi ${cl} ${S.risco===r&&r?'on':''}" data-r="${r||''}"><div class="kl">${t}</div><div class="kv">${a.length}</div><div class="kd">${brl(soma(a))}</div></div>`).join('');
   document.querySelectorAll('.kpi').forEach(k => k.onclick = () => { const r=k.dataset.r||null; S.risco = S.risco===r ? null : r; desenhar(); });
 }
+const SEL = new Set();
 const COLS = [
+  ['sel','✓', p=>`<input type="checkbox" class="sel" data-s="${p.num}" ${SEL.has(p.num)?'checked':''}>`, p=>SEL.has(p.num)?1:0],
   ['num','Pedido', p=>`<b>#${p.num}</b><div class="mut">${dBR(p.data)} ${p.hora}</div>`, p=>p.num],
   ['risco','Risco', p=>`<span class="tag r-${p.risco.split(' ')[0]}">${p.risco}</span>${p.pontos?`<div class="mut">${p.pontos} pts</div>`:''}`, p=>ORD[p.risco]*100-p.pontos],
   ['nome','Cliente', p=>esc(p.nome)+`<div class="mut">${esc(p.cidade)} / ${p.uf}</div>`, p=>p.nome],
@@ -185,7 +200,8 @@ function tabela(L){
   $('#tab').innerHTML = '<thead><tr>'+COLS.map(c=>`<th data-k="${c[0]}" class="${o.k===c[0]?(o.asc?'asc':'desc'):''}">${c[1]}</th>`).join('')+'</tr></thead><tbody>'+
     L.map(p=>'<tr data-n="'+p.num+'">'+COLS.map(c=>`<td class="${c[4]||''}">${c[2](p)}</td>`).join('')+'</tr>').join('')+'</tbody>';
   document.querySelectorAll('#tab th').forEach(th => th.onclick = () => { const k=th.dataset.k; S.ord = {k, asc: S.ord.k===k ? !S.ord.asc : ['nome','email'].includes(k)}; desenhar(); });
-  document.querySelectorAll('#tab tbody tr').forEach(tr => tr.onclick = () => detalhe(+tr.dataset.n));
+  document.querySelectorAll('#tab tbody tr').forEach(tr => tr.onclick = e => { if (e.target.classList.contains('sel')) return; detalhe(+tr.dataset.n); });
+  document.querySelectorAll('#tab .sel').forEach(c => c.onchange = () => { c.checked ? SEL.add(+c.dataset.s) : SEL.delete(+c.dataset.s); comparar(); });
   $('#cont').textContent = L.length + ' pedidos';
 }
 function detalhe(n){
@@ -203,6 +219,62 @@ function detalhe(n){
   det.classList.add('on');
 }
 det.onclick = e => { if(e.target===det) det.classList.remove('on'); };
+const nome2 = p => norm(p.nome).replace(/^sara /,'sarah ').split(' ').slice(0,2).join(' ');
+function norm(s){ return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+const ruaN = p => norm(p.rua.split(',')[0]).replace(/^(rua|r\.|avenida|av\.?|travessa|tv\.?)\s+/,'');
+const dias = (a,b) => Math.round(Math.abs(new Date(a.data)-new Date(b.data))/864e5);
+const minHora = (a,b) => { const m = x => +x.hora.slice(0,2)*60 + +x.hora.slice(3); const d=Math.abs(m(a)-m(b)); return Math.min(d,1440-d); };
+const emailNum = p => /[a-z]{3,}\d{3,}@/.test(p.email);
+function coincide(a,b){
+  const c = [];
+  const add = (txt, forte) => c.push([txt, forte?3:1]);
+  if (a.cpf && a.cpf===b.cpf) add('mesmo CPF', 1);
+  if (a.email && a.email===b.email) add('mesmo e-mail', 1);
+  if (a.tel && a.tel===b.tel) add('mesmo telefone', 1);
+  if (a.cartao && a.cartao===b.cartao) add('mesmo cartão', 1);
+  if (a.dev && a.dev===b.dev) add('mesmo aparelho', 1);
+  if (a.ip && a.dev && a.ip===b.ip) add('mesmo IP', 1);
+  else if (a.ip16 && a.ip16===b.ip16) add('mesma faixa de IP ('+a.ip16+'.x)');
+  if (a.rua && ruaN(a)===ruaN(b) && a.cidade===b.cidade) add('mesma rua', 1);
+  else if (a.bairro && norm(a.bairro)===norm(b.bairro) && a.cidade===b.cidade) add('mesmo bairro', 1);
+  else if (a.cidade && a.cidade===b.cidade && a.uf===b.uf) add('mesma cidade');
+  else if (a.uf && a.uf===b.uf) add('mesmo estado');
+  if (nome2(a) && nome2(a)===nome2(b) && a.cpf!==b.cpf) add('nome parecido', 1);
+  else if (norm(a.nome).split(' ')[0]===norm(b.nome).split(' ')[0]) add('mesmo primeiro nome');
+  const sa = a.nome.split(' ').slice(1).map(norm), sb = b.nome.split(' ').slice(1).map(norm);
+  const sob = sa.filter(x=>x.length>3 && sb.includes(x)); if (sob.length) add('sobrenome igual ('+sob.join(', ')+')');
+  if (a.dom && a.dom===b.dom && !['gmail.com','hotmail.com','outlook.com','yahoo.com.br','icloud.com'].includes(a.dom)) add('mesmo domínio de e-mail (@'+a.dom+')', 1);
+  else if (a.dom && a.dom===b.dom) add('mesmo provedor de e-mail');
+  if (emailNum(a) && emailNum(b)) add('e-mails no formato nome+números');
+  if (a.ddd && a.ddd===b.ddd) add('mesmo DDD ('+a.ddd+')');
+  if (a.cpf_reg.length && a.cpf_reg.join()===b.cpf_reg.join()) add('CPF da mesma região ('+a.cpf_reg.join('/')+')');
+  if (a.bandeira && a.bandeira===b.bandeira && a.validade && a.validade===b.validade) add('mesma bandeira e validade do cartão ('+a.validade+')', 1);
+  if (a.pag==='Cartão' && b.pag==='Cartão' && a.parc===1 && b.parc===1) add('os dois em 1x');
+  if (a.ap && a.ap===b.ap) add('os dois pelo '+a.ap.toLowerCase());
+  const pa = new Set(a.itens.map(i=>i[0])), com = b.itens.map(i=>i[0]).filter(x=>pa.has(x));
+  if (com.length) add(com.length+' produto(s) iguais', com.length>=3);
+  const d = dias(a,b); if (d<=3) add(d===0?'mesmo dia':d+' dia(s) de diferença', d<=1); else if (d<=15) add(d+' dias de diferença');
+  if (minHora(a,b)<=60) add('mesmo horário do dia (±1h)');
+  return c;
+}
+function comparar(){
+  const L = [...SEL].sort((a,b)=>a-b).map(n=>D.pedidos.find(p=>p.num===n)).filter(Boolean);
+  $('#selCont').textContent = L.length ? L.length+' pedidos selecionados' : 'nenhum pedido selecionado';
+  const pares = [];
+  for (let i=0;i<L.length;i++) for (let j=i+1;j<L.length;j++) { const c = coincide(L[i],L[j]); pares.push([L[i],L[j],c,c.reduce((s,x)=>s+x[1],0)]); }
+  pares.sort((a,b)=>b[3]-a[3]);
+  $('#pares').innerHTML = L.length<2 ? '<span class="mut">Selecione 2 ou mais pedidos.</span>' : pares.slice(0,60).map(([a,b,c,s])=>`<div class="par"><b class="f">#${a.num} × #${b.num}</b> <span class="mut">${esc(a.nome)} (${esc(a.cidade)}/${a.uf}) × ${esc(b.nome)} (${esc(b.cidade)}/${b.uf}) · peso ${s}</span><div class="chips">${c.length?c.map(x=>`<span class="${x[1]>1?'p3':''}">${esc(x[0])}</span>`).join(''):'<span style="background:#eee;color:#888">nada em comum</span>'}</div></div>`).join('') + (pares.length>60?`<div class="mut">+${pares.length-60} pares com menos coisas em comum</div>`:'');
+  const F = [['Risco',p=>p.risco+(p.pontos?' · '+p.pontos+' pts':'')],['Data',p=>dBR(p.data)+' '+p.hora],['Nome',p=>p.nome],['E-mail',p=>p.email],['Domínio',p=>p.dom],['Telefone',p=>fTel(p.tel)],['DDD',p=>p.ddd?p.ddd+' ('+p.ddd_uf+')':''],
+    ['CPF',p=>fCPF(p.cpf)],['CPF emitido',p=>p.cpf_reg.join('/')],['Rua',p=>p.rua],['Bairro',p=>p.bairro],['Cidade',p=>p.cidade+' / '+p.uf],['CEP',p=>p.cep],['Aparelho',p=>p.ap],
+    ['Pagamento',p=>p.pag==='Pix'?'Pix':p.pag+' '+p.parc+'x'],['Bandeira',p=>p.bandeira],['Validade',p=>p.validade&&p.validade!=='/'?p.validade:''],['Cartão (código)',p=>p.cartao],['IP',p=>p.ip],['Faixa IP',p=>p.ip16?p.ip16+'.x':''],['Aparelho (código)',p=>p.dev||(p.aparelho||'')],
+    ['Total',p=>brl(p.total)],['Unidades',p=>p.unid],['Envio',p=>p.envio],['Produtos',p=>p.itens.map(i=>i[0].toLowerCase()+(i[1]&&i[1]!=='Único'?' ('+i[1]+')':'')).join('<br>')]];
+  const rot = new Set(['Risco','Data','Total','Unidades','Envio','Produtos']);
+  $('#lado').innerHTML = !L.length ? '' : '<thead><tr><th></th>'+L.map(p=>`<th>#${p.num}</th>`).join('')+'</tr></thead><tbody>'+F.map(([k,f])=>{
+    const v = L.map(p=>String(f(p)??'')); const cnt = {}; v.forEach(x=>{ if(x) cnt[norm(x)]=(cnt[norm(x)]||0)+1; });
+    return `<tr><td>${k}</td>`+v.map(x=>`<td class="${!rot.has(k)&&x&&cnt[norm(x)]>1?'rep':''}">${k==='Produtos'?x:esc(x)}</td>`).join('')+'</tr>';
+  }).join('')+'</tbody>';
+  document.querySelectorAll('#tab .sel').forEach(c => c.checked = SEL.has(+c.dataset.s));
+}
 function desenhar(){
   const base = filtrados();
   kpis(D.pedidos.filter(p => { const s=S.risco; S.risco=null; const ok=filtrados().includes(p); S.risco=s; return ok; }));
@@ -217,6 +289,12 @@ function iniciar(dados){
   document.querySelectorAll('#per button').forEach(b => b.onclick = () => { S.per=b.dataset.p; document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x===b)); desenhar(); });
   document.querySelectorAll('#pg button').forEach(b => b.onclick = () => { S.pg=b.dataset.g; document.querySelectorAll('#pg button').forEach(x=>x.classList.toggle('on',x===b)); desenhar(); });
   $('#busca').oninput = desenhar;
+  document.querySelectorAll('#atalhos button').forEach(b => b.onclick = () => { const a=b.dataset.a; SEL.clear();
+    if (a!=='limpar') D.pedidos.filter(p => a==='golpe' ? p.risco==='Golpe' : ['Golpe','Alto','Médio'].includes(p.risco)).forEach(p=>SEL.add(p.num));
+    comparar(); });
+  $('#addN').onchange = () => { $('#addN').value.split(/[^0-9]+/).filter(Boolean).forEach(n=>SEL.add(+n)); $('#addN').value=''; comparar(); };
+  D.pedidos.filter(p => ['Golpe','Alto','Médio'].includes(p.risco)).forEach(p=>SEL.add(p.num));
+  comparar();
   $('#carregando').hidden = true; $('#porta').hidden = true; $('#app').hidden = false;
   desenhar();
 }
