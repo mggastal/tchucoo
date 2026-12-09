@@ -149,7 +149,7 @@ def main():
     # mesmo dado com nomes diferentes (e-mail, telefone, CPF, cartão, endereço)
     chaves = {'email': ('e-mail', lambda p: p['email']), 'tel': ('telefone', lambda p: p['tel'] if len(p['tel']) >= 10 else ''),
               'cpf': ('CPF', lambda p: p['cpf'] if len(p['cpf']) == 11 else ''), 'cartao': ('cartão', lambda p: p['cartao']),
-              'end': ('endereço', lambda p: norm(p['rua'] + p['cep']) if p['rua'] else '')}
+              'end': ('endereço', lambda p: re.sub(r'[^a-z0-9]', '', norm(','.join(p['rua'].split(',')[:2]) + p['cidade'])) if p['rua'] else '')}
     grupos = []
     for k, (rot, f) in chaves.items():
         g = defaultdict(list)
@@ -164,6 +164,16 @@ def main():
                 for p in ps:
                     outros = ', '.join(f'#{o["num"]} {o["nome"].split(" ")[0]}' for o in ps if o is not p)
                     sinal(p, 'comp', f'Mesmo {rot} de outro pedido com nome diferente ({outros})', 3)
+
+    def dois(p):
+        t = norm(p['nome']).replace('sara ', 'sarah ').split()
+        return ' '.join(t[:2]) if len(t) >= 2 else ''
+    for p in P:
+        for o in P:
+            if o is p or p['veredito'] == 'teste' or not dois(p) or dois(p) != dois(o) or p['cpf'] == o['cpf']:
+                continue
+            if abs((datetime.fromisoformat(o['data']) - datetime.fromisoformat(p['data'])).days) <= 30:
+                sinal(p, 'nome2', f'Nome parecido com outro pedido, com CPF diferente (#{o["num"]} {o["nome"]}, {o["cidade"]})', 2)
 
     # ligação com pedido já marcado como golpe
     golpe = [p for p in P if p['veredito'] == 'golpe']
@@ -184,15 +194,18 @@ def main():
         return sum(s[2] for s in p['sinais'])
 
     # mesma cidade, nome diferente, outro pedido suspeito em até 7 dias
+    por_cidade = defaultdict(int)
     for p in P:
-        if pontos(p) < 2 or not p['cidade']:
+        por_cidade[(p['cidade'], p['uf'])] += 1
+    for p in P:  # só cidades pequenas para a loja (até 3 pedidos no total), senão capital vira ruído
+        if pontos(p) < 2 or not p['cidade'] or por_cidade[(p['cidade'], p['uf'])] > 3:
             continue
         for o in P:
             if o is p or o['cidade'] != p['cidade'] or o['uf'] != p['uf'] or norm(o['nome']).split(' ')[0] == norm(p['nome']).split(' ')[0]:
                 continue
-            if abs((datetime.fromisoformat(o['data']) - datetime.fromisoformat(p['data'])).days) <= 7 and (pontos(o) >= 2 or o['veredito'] == 'golpe'):
+            if abs((datetime.fromisoformat(o['data']) - datetime.fromisoformat(p['data'])).days) <= 30 and (pontos(o) >= 2 or o['veredito'] == 'golpe'):
                 if not any(s[0] == 'cid' for s in p['sinais']):
-                    sinal(p, 'cid', f'Outro pedido suspeito na mesma cidade em até 7 dias (#{o["num"]} {o["nome"].split(" ")[0]})', 1)
+                    sinal(p, 'cid', f'Outro pedido suspeito na mesma cidade pequena em até 30 dias (#{o["num"]} {o["nome"].split(" ")[0]})', 1)
 
     for p in P:
         p['pontos'] = pontos(p)
