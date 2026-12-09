@@ -217,6 +217,9 @@ def especie(nome):
     return "Cachorro"
 
 
+GEO = json.loads(Path("geo.json").read_text(encoding="utf-8")) if Path("geo.json").exists() else {}
+
+
 def pedidos():
     base = json.loads(Path("pedidos.json").read_text(encoding="utf-8"))
     validos, fora = [], []
@@ -239,6 +242,7 @@ def pedidos():
             p["cliente_id"], p["cliente"], pag, p["envio"],
             [[i["produto"], i["variante"], i["qtd"], i["total"], tipo_produto(i["produto"]), especie(i["produto"])]
              for i in p["itens"]],
+            *[GEO.get(str(p["num"]), {}).get(k, "") for k in ("ap", "cidade", "uf", "parc")],
         ])
     validos.sort(key=lambda x: (x[1], x[2]))
     fora.sort(key=lambda x: -x["num"])

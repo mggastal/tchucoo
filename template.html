@@ -123,7 +123,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;font
   </div>
   <nav class="tabs">
     <a href="#geral">Visão geral</a><a href="#diario">Evolução</a><a href="#periodos">Semanas e meses</a>
-    <a href="#horarios">Horários</a><a href="#funil">Funil</a><a href="#produtos">Produtos</a>
+    <a href="#horarios">Horários</a><a href="#funil">Funil</a><a href="#produtos">Produtos</a><a href="#regioes">Regiões e pagamento</a>
     <a href="#publicos">Públicos</a><a href="#campanhas">Campanhas</a><a href="#pedidos">Pedidos</a>
   </nav>
 </header>
@@ -213,6 +213,26 @@ footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;font
   </div>
 </section>
 
+<section id="regioes">
+  <h2>Regiões, aparelhos e pagamento</h2>
+  <div class="sub" id="geoCob"></div>
+  <div class="grid2">
+    <div class="card"><h3>Celular × computador</h3><div class="ch">Por onde o cliente fez a compra no site, segundo a Nuvemshop</div>
+      <div class="cv" style="height:120px"><canvas id="cAp"></canvas></div><div class="tw" style="margin-top:10px"><table id="tAp"></table></div></div>
+    <div class="card"><h3>Faturamento por estado</h3><div class="ch">Pelo endereço do pedido</div>
+      <div class="cv" style="height:300px"><canvas id="cUF"></canvas></div></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><h3>Forma de pagamento</h3><div class="ch">Pix ou cartão, e em quantas parcelas</div>
+      <div class="cv" style="height:170px"><canvas id="cPag"></canvas></div></div>
+    <div class="card"><h3>Forma de pagamento</h3><div class="ch">Pedidos e ticket médio de cada forma</div>
+      <div class="tw"><table id="tPag"></table></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Estados: vendas × investimento</h3><div class="ch">Investimento do Meta no estado (todas as campanhas) comparado com as vendas entregues lá. O anúncio mostra para quem está no estado; a entrega pode ser para outro endereço.</div>
+    <div class="tw" style="max-height:340px"><table id="tUF"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>Cidades</h3><div class="tw" style="max-height:340px"><table id="tCid"></table></div></div>
+</section>
+
 <section id="publicos">
   <h2>Públicos</h2>
   <div class="sub">Quem mais compra, no período escolhido. A Nuvemshop não diz de qual público veio cada venda, então aqui a comparação usa carrinhos e compras registradas pelo Meta. "Melhor" = menor custo por compra (mínimo de 3 compras); sem isso, menor custo por carrinho.</div>
@@ -290,7 +310,7 @@ function diasEntre(a,b){ const r=[]; for(let s=a; s<=b; s=addD(s,1)) r.push(s); 
 const segunda = s => { const d=pd(s); const w=(d.getDay()+6)%7; d.setDate(d.getDate()-w); return iso(d); };
 
 // ── base ──
-const P = D.pedidos.map(p => ({num:p[0], data:p[1], hora:p[2], total:p[3], unid:p[4], cid:p[5], cli:p[6], pag:p[7], envio:p[8], itens:p[9],
+const P = D.pedidos.map(p => ({num:p[0], data:p[1], hora:p[2], total:p[3], unid:p[4], cid:p[5], cli:p[6], pag:p[7], envio:p[8], itens:p[9], ap:p[10]||'', cidade:p[11]||'', uf:p[12]||'', parc:p[13]||0,
   h: p[2] ? +p[2].slice(0,2) : null, w: pd(p[1]).getDay()}));
 const M = D.meta.linhas.map(l => ({data:l[0], c:l[1], a:l[2], inv:l[3], imp:l[4], clk:l[5], lpv:l[6], vc:l[7], atc:l[8], ic:l[9], pix:l[10]}));
 const CAMPS = D.meta.campanhas, ADS = D.meta.anuncios;
@@ -370,6 +390,7 @@ function render(){
   renderHorarios(A);
   renderFunil(A);
   renderProdutos(A);
+  renderRegioes(A);
   renderPublicos();
   renderCampanhas();
   renderPedidos(A);
@@ -594,6 +615,51 @@ function renderProdutos(A){
   tabela('tProd', ['Produto','Pet','Unid.','Pedidos','Faturamento'], L);
 }
 
+// ── regiões e aparelhos ──
+const UFS = {'Acre':'AC','Alagoas':'AL','Amapá':'AP','Amazonas':'AM','Bahia':'BA','Ceará':'CE','Distrito Federal':'DF','Espírito Santo':'ES','Goiás':'GO','Maranhão':'MA','Mato Grosso':'MT','Mato Grosso do Sul':'MS','Minas Gerais':'MG','Pará':'PA','Paraíba':'PB','Paraná':'PR','Pernambuco':'PE','Piauí':'PI','Rio de Janeiro':'RJ','Rio Grande do Norte':'RN','Rio Grande do Sul':'RS','Rondônia':'RO','Roraima':'RR','Santa Catarina':'SC','São Paulo':'SP','Sergipe':'SE','Tocantins':'TO'};
+const sigla = uf => UFS[uf] || uf;
+function renderRegioes(A){
+  const com = A.ps.filter(p=>p.uf), sem = A.ps.length-com.length;
+  geoCob.innerHTML = sem ? `${sem} ${sem>1?'pedidos do período ainda não têm':'pedido do período ainda não tem'} cidade e aparelho na base e ${sem>1?'ficam':'fica'} fora desta seção.` : '';
+  geoCob.style.display = sem ? '' : 'none';
+  const fat = com.reduce((a,p)=>a+p.total,0);
+  const g = (arr, k) => { const r={}; arr.forEach(p=>{ const x=r[k(p)]=r[k(p)]||{k:k(p),fat:0,ped:0,cli:new Set(),cart:0,parc:0}; x.fat+=p.total; x.ped++; x.cli.add(p.cid); }); return Object.values(r).sort((a,b)=>b.fat-a.fat); };
+  // aparelho
+  const AP = ['Celular','Computador'], ACOR = {Celular:C.gold, Computador:C.maroon};
+  const ap = g(com.filter(p=>p.ap), p=>p.ap); const apk = Object.fromEntries(ap.map(x=>[x.k,x]));
+  chart('cAp', {type:'bar', data:{labels:AP, datasets:[{label:'Faturamento', data:AP.map(a=>apk[a]?apk[a].fat:0), backgroundColor:AP.map(a=>ACOR[a]), borderRadius:{topRight:4,bottomRight:4}, borderSkipped:'left', maxBarThickness:34}]},
+    options:{indexAxis:'y', scales:{y:{grid:{display:false}}, x:{...eixoY(kfmt), grace:'30%'}}, plugins:{tooltip:{callbacks:{label:c=>{const x=apk[AP[c.dataIndex]]; return x?['Faturamento: '+brl(x.fat)+' ('+pct(fat?x.fat/fat*100:null)+')','Pedidos: '+x.ped,'Ticket médio: '+brl(x.fat/x.ped)]:'';}}}, datalabels:{anchor:'end',align:'right'}}}},
+    v=>brl0(v)+(fat?' · '+Math.round(v/fat*100)+'%':''));
+  tabela('tAp', ['','Pedidos','% pedidos','Faturamento','% fat.','Ticket médio'], AP.map(a=>{ const x=apk[a]||{ped:0,fat:0}; return [
+    [`<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${ACOR[a]};margin-right:6px"></span>${a}`, a], [n0(x.ped),x.ped], [pct(com.length?x.ped/com.length*100:null),x.ped], [brl(x.fat),x.fat], [pct(fat?x.fat/fat*100:null),x.fat], [x.ped?brl(x.fat/x.ped):'–', x.ped?x.fat/x.ped:-1]]; }));
+  // forma de pagamento (Pix / cartão por parcelas)
+  const fp = p => p.pag==='Pix' ? 'Pix' : (p.pag==='Cartão' ? (p.parc ? 'Cartão '+p.parc+'x' : 'Cartão') : p.pag);
+  const ordFP = k => k==='Pix' ? 0 : (k.startsWith('Cartão') ? 1+(parseInt(k.slice(7))||9) : 99);
+  const pg = g(A.ps, fp).sort((a,b)=>ordFP(a.k)-ordFP(b.k)); const fatT = A.fat;
+  const PCOR = ['#3F8F6B', C.gold, C.fat, C.inv, C.maroon, '#8C7D71'];
+  chart('cPag', {type:'bar', data:{labels:pg.map(x=>x.k), datasets:[{label:'Faturamento', data:pg.map(x=>x.fat), backgroundColor:pg.map((x,i)=>PCOR[Math.min(i,PCOR.length-1)]), borderRadius:{topRight:4,bottomRight:4}, borderSkipped:'left', maxBarThickness:28}]},
+    options:{indexAxis:'y', scales:{y:{grid:{display:false}}, x:{...eixoY(kfmt), grace:'30%'}}, plugins:{tooltip:{callbacks:{label:c=>{const x=pg[c.dataIndex]; return ['Faturamento: '+brl(x.fat)+' ('+pct(fatT?x.fat/fatT*100:null)+')','Pedidos: '+x.ped,'Ticket médio: '+brl(x.fat/x.ped)];}}}, datalabels:{anchor:'end',align:'right'}}}},
+    v=>brl0(v)+(fatT?' · '+Math.round(v/fatT*100)+'%':''));
+  tabela('tPag', ['Forma','Pedidos','% pedidos','Faturamento','% fat.','Ticket médio'], pg.map((x,i)=>[
+    [`<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${PCOR[Math.min(i,PCOR.length-1)]};margin-right:6px"></span>${x.k}`, ordFP(x.k)], [n0(x.ped),x.ped], [pct(A.ped?x.ped/A.ped*100:null),x.ped], [brl(x.fat),x.fat], [pct(fatT?x.fat/fatT*100:null),x.fat], [brl(x.fat/x.ped),x.fat/x.ped]]), null, {0:'l'});
+  // estados
+  const uf = g(com, p=>p.uf);
+  const top = uf.slice(0,12);
+  chart('cUF', {type:'bar', data:{labels:top.map(x=>sigla(x.k)), datasets:[{...barra('Faturamento', top.map(x=>x.fat), C.fat), borderRadius:{topRight:4,bottomRight:4}, borderSkipped:'left', maxBarThickness:22}]},
+    options:{indexAxis:'y', scales:{y:{grid:{display:false}}, x:{...eixoY(kfmt), grace:'25%'}}, plugins:{tooltip:{callbacks:{title:c=>top[c[0].dataIndex].k, label:c=>{const x=top[c.dataIndex]; return ['Faturamento: '+brl(x.fat)+' ('+pct(fat?x.fat/fat*100:null)+')','Pedidos: '+x.ped];}}}, datalabels:{anchor:'end',align:'right'}}}},
+    v=>brl0(v)+(fat?' · '+Math.round(v/fat*100)+'%':''));
+  const PB = D.meta.publicos || {reg:[]};
+  const inv = {}; PB.reg.filter(r=>r[0]>=S.ini && r[0]<=S.fim).forEach(r=>inv[r[2]]=(inv[r[2]]||0)+r[3]);
+  const nomes = [...new Set(uf.map(x=>x.k).concat(Object.keys(inv).filter(k=>UFS[k] && inv[k]>=1)))];
+  const ukk = Object.fromEntries(uf.map(x=>[x.k,x])); const ti = Object.values(inv).reduce((a,b)=>a+b,0);
+  tabela('tUF', ['Estado','Pedidos','Faturamento','% fat.','Ticket médio','Invest. Meta','% invest.','ROAS'], nomes.map(k=>{ const x=ukk[k]||{ped:0,fat:0}, i=inv[k]||0; return [
+    [`${sigla(k)} <span style="color:#8C7D71">${k}</span>`, k], [n0(x.ped),x.ped], [brl(x.fat),x.fat], [pct(fat?x.fat/fat*100:null),x.fat], [x.ped?brl(x.fat/x.ped):'–',x.ped?x.fat/x.ped:-1],
+    [i?brl(i):'–',i], [pct(ti?i/ti*100:null),i], [i&&x.fat?xr(x.fat/i):'–', i?x.fat/i:-1]]; }).sort((a,b)=>b[2][1]-a[2][1]||b[5][1]-a[5][1]), null, {0:'l'});
+  // cidades
+  const cid = g(com, p=>p.cidade+' / '+sigla(p.uf));
+  tabela('tCid', ['Cidade','Pedidos','Clientes','Faturamento','% fat.','Ticket médio'], cid.map(x=>[[esc(x.k),x.k],[n0(x.ped),x.ped],[n0(x.cli.size),x.cli.size],[brl(x.fat),x.fat],[pct(fat?x.fat/fat*100:null),x.fat],[brl(x.fat/x.ped),x.fat/x.ped]]), null, {0:'l'});
+}
+
 // ── campanhas ──
 function renderCampanhas(){
   const ms = M.filter(m=>m.data>=S.ini && m.data<=S.fim);
@@ -673,11 +739,12 @@ function renderPedidos(A){
   const rec = new Set(A.ps.filter(p=>cont[p.cid]>1).map(p=>p.cid)).size, cli = new Set(A.ps.map(p=>p.cid)).size;
   pedSub.innerHTML = `${A.ped} pedidos pagos de ${cli} clientes no período. ${rec} ${rec===1?'cliente comprou':'clientes compraram'} mais de uma vez (contando todo o histórico). Último pedido na base: <b>#${D.ultimo_pedido.num}</b> em ${dBR(D.ultimo_pedido.data)} às ${D.ultimo_pedido.hora}.`;
   const q = (busca.value||'').toLowerCase();
-  const L = A.ps.slice().reverse().filter(p=>!q || ('#'+p.num+' '+p.cli+' '+p.itens.map(i=>i[0]).join(' ')).toLowerCase().includes(q)).map(p=>[
+  const L = A.ps.slice().reverse().filter(p=>!q || ('#'+p.num+' '+p.cli+' '+p.cidade+' '+p.uf+' '+p.ap+' '+p.itens.map(i=>i[0]).join(' ')).toLowerCase().includes(q)).map(p=>[
     ['#'+p.num, p.num], [dBR(p.data)+' '+DIAS[p.w], p.data], [p.hora, p.hora], [esc(p.cli)+(cont[p.cid]>1?' <span class="tag v">recompra</span>':''), p.cli],
-    [brl(p.total), p.total], [n0(p.unid), p.unid], [p.pag, p.pag], [esc(p.envio), p.envio],
+    [p.cidade?esc(p.cidade)+' / '+sigla(p.uf):'–', p.cidade], [p.ap||'–', p.ap],
+    [brl(p.total), p.total], [n0(p.unid), p.unid], [p.pag+(p.pag==='Cartão'&&p.parc?' '+p.parc+'x':''), p.pag+p.parc], [esc(p.envio), p.envio],
     [p.itens.length ? esc(p.itens.map(i=>(i[2]>1?i[2]+'× ':'')+i[0].toLowerCase()+(i[1]&&i[1]!=='Único'?' ('+i[1]+')':'')).join(', ')) : '<span style="color:#B5A89C">sem detalhe</span>', p.itens.length]]);
-  tabela('tPed', ['Pedido','Data','Hora','Cliente','Total','Unid.','Pagamento','Envio','Produtos'], L, null, {8:'wrap', 3:'l', 6:'l', 7:'l'});
+  tabela('tPed', ['Pedido','Data','Hora','Cliente','Cidade','Aparelho','Total','Unid.','Pagamento','Envio','Produtos'], L, null, {10:'wrap', 3:'l', 4:'l', 5:'l', 8:'l', 9:'l'});
   foraTxt.innerHTML = '<b>Fora das contas:</b> ' + (D.fora.length ? D.fora.map(f=>`#${f.num} (${dBR(f.data)}, ${brl(f.total)}, ${f.motivo})`).join(' · ') : 'nenhum');
 }
 busca.oninput = () => renderPedidos(agrega(S.ini,S.fim));

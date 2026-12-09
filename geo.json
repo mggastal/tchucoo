@@ -1,0 +1,1358 @@
+{
+"102": {
+"ap": "Computador",
+"cidade": "Santo André",
+"uf": "São Paulo",
+"parc": 1
+},
+"103": {
+"ap": "Computador",
+"cidade": "Santo André",
+"uf": "São Paulo",
+"parc": 0
+},
+"104": {
+"ap": "Computador",
+"cidade": "Santo André",
+"uf": "São Paulo",
+"parc": 0
+},
+"109": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"110": {
+"ap": "Celular",
+"cidade": "Curitiba",
+"uf": "Paraná",
+"parc": 2
+},
+"111": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 3
+},
+"112": {
+"ap": "Celular",
+"cidade": "Sorocaba",
+"uf": "São Paulo",
+"parc": 0
+},
+"113": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"114": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"115": {
+"ap": "Computador",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 1
+},
+"116": {
+"ap": "Computador",
+"cidade": "Brasília",
+"uf": "Distrito Federal",
+"parc": 1
+},
+"117": {
+"ap": "Computador",
+"cidade": "Itanhaém",
+"uf": "São Paulo",
+"parc": 1
+},
+"118": {
+"ap": "Celular",
+"cidade": "Goiânia",
+"uf": "Goiás",
+"parc": 1
+},
+"119": {
+"ap": "Celular",
+"cidade": "Curitiba",
+"uf": "Paraná",
+"parc": 1
+},
+"120": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"121": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 1
+},
+"123": {
+"ap": "Computador",
+"cidade": "Jacareí",
+"uf": "São Paulo",
+"parc": 1
+},
+"124": {
+"ap": "Celular",
+"cidade": "Caconde",
+"uf": "São Paulo",
+"parc": 0
+},
+"125": {
+"ap": "Computador",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 2
+},
+"126": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"127": {
+"ap": "Celular",
+"cidade": "Caconde",
+"uf": "São Paulo",
+"parc": 0
+},
+"128": {
+"ap": "Celular",
+"cidade": "Lauro de Freitas",
+"uf": "Bahia",
+"parc": 0
+},
+"129": {
+"ap": "Celular",
+"cidade": "Brasília",
+"uf": "Distrito Federal",
+"parc": 0
+},
+"130": {
+"ap": "Celular",
+"cidade": "Santo André",
+"uf": "São Paulo",
+"parc": 3
+},
+"131": {
+"ap": "Computador",
+"cidade": "Itanhaém",
+"uf": "São Paulo",
+"parc": 2
+},
+"132": {
+"ap": "Computador",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"133": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 2
+},
+"134": {
+"ap": "Computador",
+"cidade": "Santo André",
+"uf": "São Paulo",
+"parc": 0
+},
+"135": {
+"ap": "Celular",
+"cidade": "São José do Rio Preto",
+"uf": "São Paulo",
+"parc": 2
+},
+"136": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"137": {
+"ap": "Computador",
+"cidade": "Brasília",
+"uf": "Distrito Federal",
+"parc": 3
+},
+"138": {
+"ap": "Celular",
+"cidade": "Eusébio",
+"uf": "Ceará",
+"parc": 0
+},
+"139": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 1
+},
+"140": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"141": {
+"ap": "Computador",
+"cidade": "Nova Trento",
+"uf": "Santa Catarina",
+"parc": 2
+},
+"142": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"143": {
+"ap": "Celular",
+"cidade": "Maringá",
+"uf": "Paraná",
+"parc": 0
+},
+"144": {
+"ap": "Celular",
+"cidade": "Campinas",
+"uf": "São Paulo",
+"parc": 0
+},
+"145": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 1
+},
+"146": {
+"ap": "Celular",
+"cidade": "Natal",
+"uf": "Rio Grande do Norte",
+"parc": 0
+},
+"147": {
+"ap": "Celular",
+"cidade": "Curitiba",
+"uf": "Paraná",
+"parc": 1
+},
+"148": {
+"ap": "Celular",
+"cidade": "Goiânia",
+"uf": "Goiás",
+"parc": 0
+},
+"149": {
+"ap": "Computador",
+"cidade": "Curitiba",
+"uf": "Paraná",
+"parc": 0
+},
+"150": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 1
+},
+"151": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"152": {
+"ap": "Celular",
+"cidade": "Florianópolis",
+"uf": "Santa Catarina",
+"parc": 0
+},
+"153": {
+"ap": "Celular",
+"cidade": "Brasília",
+"uf": "Distrito Federal",
+"parc": 0
+},
+"154": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"155": {
+"ap": "Celular",
+"cidade": "Aracaju",
+"uf": "Sergipe",
+"parc": 1
+},
+"156": {
+"ap": "Celular",
+"cidade": "Brasília",
+"uf": "Distrito Federal",
+"parc": 1
+},
+"157": {
+"ap": "Celular",
+"cidade": "Matutina",
+"uf": "Minas Gerais",
+"parc": 0
+},
+"158": {
+"ap": "Celular",
+"cidade": "Mococa",
+"uf": "São Paulo",
+"parc": 1
+},
+"159": {
+"ap": "Celular",
+"cidade": "Santana do Manhuaçu",
+"uf": "Minas Gerais",
+"parc": 0
+},
+"160": {
+"ap": "Computador",
+"cidade": "Florianópolis",
+"uf": "Santa Catarina",
+"parc": 1
+},
+"161": {
+"ap": "Celular",
+"cidade": "Porto Alegre",
+"uf": "Rio Grande do Sul",
+"parc": 1
+},
+"162": {
+"ap": "Computador",
+"cidade": "Porto Alegre",
+"uf": "Rio Grande do Sul",
+"parc": 1
+},
+"163": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 2
+},
+"164": {
+"ap": "Celular",
+"cidade": "Fortaleza",
+"uf": "Ceará",
+"parc": 1
+},
+"165": {
+"ap": "Celular",
+"cidade": "Campinas",
+"uf": "São Paulo",
+"parc": 0
+},
+"166": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"167": {
+"ap": "Computador",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"168": {
+"ap": "Celular",
+"cidade": "Goiânia",
+"uf": "Goiás",
+"parc": 0
+},
+"169": {
+"ap": "Celular",
+"cidade": "Maringá",
+"uf": "Paraná",
+"parc": 0
+},
+"170": {
+"ap": "Celular",
+"cidade": "São Bernardo do Campo",
+"uf": "São Paulo",
+"parc": 0
+},
+"171": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 1
+},
+"172": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"173": {
+"ap": "Celular",
+"cidade": "Poço Verde",
+"uf": "Sergipe",
+"parc": 0
+},
+"174": {
+"ap": "Celular",
+"cidade": "Aracaju",
+"uf": "Sergipe",
+"parc": 0
+},
+"175": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"176": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"177": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 3
+},
+"178": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"179": {
+"ap": "Celular",
+"cidade": "Peruíbe",
+"uf": "São Paulo",
+"parc": 0
+},
+"180": {
+"ap": "Celular",
+"cidade": "Maringá",
+"uf": "Paraná",
+"parc": 0
+},
+"181": {
+"ap": "Celular",
+"cidade": "Maringá",
+"uf": "Paraná",
+"parc": 0
+},
+"182": {
+"ap": "Celular",
+"cidade": "Indaiatuba",
+"uf": "São Paulo",
+"parc": 0
+},
+"183": {
+"ap": "Celular",
+"cidade": "Santo André",
+"uf": "São Paulo",
+"parc": 3
+},
+"184": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 0
+},
+"185": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 0
+},
+"186": {
+"ap": "Celular",
+"cidade": "Curitiba",
+"uf": "Paraná",
+"parc": 1
+},
+"187": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 1
+},
+"188": {
+"ap": "Celular",
+"cidade": "Brasília",
+"uf": "Distrito Federal",
+"parc": 2
+},
+"189": {
+"ap": "Celular",
+"cidade": "Rio Claro",
+"uf": "São Paulo",
+"parc": 1
+},
+"190": {
+"ap": "Celular",
+"cidade": "Petrópolis",
+"uf": "Rio de Janeiro",
+"parc": 1
+},
+"191": {
+"ap": "Celular",
+"cidade": "Porto Alegre",
+"uf": "Rio Grande do Sul",
+"parc": 0
+},
+"192": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"193": {
+"ap": "Celular",
+"cidade": "Curitiba",
+"uf": "Paraná",
+"parc": 1
+},
+"194": {
+"ap": "Celular",
+"cidade": "Curitiba",
+"uf": "Paraná",
+"parc": 0
+},
+"195": {
+"ap": "Computador",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"196": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"197": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 3
+},
+"198": {
+"ap": "Celular",
+"cidade": "Florianópolis",
+"uf": "Santa Catarina",
+"parc": 1
+},
+"199": {
+"ap": "Computador",
+"cidade": "Itatiaia",
+"uf": "Rio de Janeiro",
+"parc": 0
+},
+"200": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 0
+},
+"201": {
+"ap": "Celular",
+"cidade": "Campinas",
+"uf": "São Paulo",
+"parc": 0
+},
+"202": {
+"ap": "Computador",
+"cidade": "Florianópolis",
+"uf": "Santa Catarina",
+"parc": 1
+},
+"203": {
+"ap": "Computador",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 3
+},
+"204": {
+"ap": "Celular",
+"cidade": "Piracicaba",
+"uf": "São Paulo",
+"parc": 0
+},
+"205": {
+"ap": "Celular",
+"cidade": "São José dos Campos",
+"uf": "São Paulo",
+"parc": 0
+},
+"206": {
+"ap": "Celular",
+"cidade": "Natal",
+"uf": "Rio Grande do Norte",
+"parc": 1
+},
+"207": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"208": {
+"ap": "Celular",
+"cidade": "São Gabriel",
+"uf": "Rio Grande do Sul",
+"parc": 0
+},
+"209": {
+"ap": "Celular",
+"cidade": "Anápolis",
+"uf": "Goiás",
+"parc": 0
+},
+"210": {
+"ap": "Celular",
+"cidade": "Florianópolis",
+"uf": "Santa Catarina",
+"parc": 0
+},
+"211": {
+"ap": "Celular",
+"cidade": "Bom Jesus do Itabapoana",
+"uf": "Rio de Janeiro",
+"parc": 0
+},
+"212": {
+"ap": "Celular",
+"cidade": "João Pessoa",
+"uf": "Paraíba",
+"parc": 0
+},
+"213": {
+"ap": "Celular",
+"cidade": "Fortaleza",
+"uf": "Ceará",
+"parc": 0
+},
+"214": {
+"ap": "Celular",
+"cidade": "Recife",
+"uf": "Pernambuco",
+"parc": 1
+},
+"215": {
+"ap": "Celular",
+"cidade": "Rio das Ostras",
+"uf": "Rio de Janeiro",
+"parc": 2
+},
+"216": {
+"ap": "Celular",
+"cidade": "Uberlândia",
+"uf": "Minas Gerais",
+"parc": 1
+},
+"217": {
+"ap": "Celular",
+"cidade": "Santo Antônio do Sudoeste",
+"uf": "Paraná",
+"parc": 1
+},
+"218": {
+"ap": "Celular",
+"cidade": "Brasília",
+"uf": "Distrito Federal",
+"parc": 1
+},
+"219": {
+"ap": "Computador",
+"cidade": "Petrolina",
+"uf": "Pernambuco",
+"parc": 1
+},
+"220": {
+"ap": "Celular",
+"cidade": "Salvador",
+"uf": "Bahia",
+"parc": 1
+},
+"221": {
+"ap": "Celular",
+"cidade": "Boa Vista",
+"uf": "Roraima",
+"parc": 2
+},
+"222": {
+"ap": "Celular",
+"cidade": "Santos",
+"uf": "São Paulo",
+"parc": 0
+},
+"223": {
+"ap": "Celular",
+"cidade": "São Luís",
+"uf": "Maranhão",
+"parc": 1
+},
+"224": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"225": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"226": {
+"ap": "Celular",
+"cidade": "Franca",
+"uf": "São Paulo",
+"parc": 0
+},
+"227": {
+"ap": "Computador",
+"cidade": "Curitiba",
+"uf": "Paraná",
+"parc": 0
+},
+"228": {
+"ap": "Celular",
+"cidade": "Santo André",
+"uf": "São Paulo",
+"parc": 0
+},
+"229": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 0
+},
+"230": {
+"ap": "Celular",
+"cidade": "Rio Verde",
+"uf": "Goiás",
+"parc": 0
+},
+"231": {
+"ap": "Celular",
+"cidade": "Natal",
+"uf": "Rio Grande do Norte",
+"parc": 0
+},
+"232": {
+"ap": "Celular",
+"cidade": "Recife",
+"uf": "Pernambuco",
+"parc": 0
+},
+"233": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"234": {
+"ap": "Computador",
+"cidade": "Montes Claros",
+"uf": "Minas Gerais",
+"parc": 1
+},
+"235": {
+"ap": "Celular",
+"cidade": "Belo Horizonte",
+"uf": "Minas Gerais",
+"parc": 0
+},
+"236": {
+"ap": "Celular",
+"cidade": "Niterói",
+"uf": "Rio de Janeiro",
+"parc": 0
+},
+"237": {
+"ap": "Computador",
+"cidade": "Belo Horizonte",
+"uf": "Minas Gerais",
+"parc": 2
+},
+"238": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"239": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"240": {
+"ap": "Celular",
+"cidade": "Mirassol",
+"uf": "São Paulo",
+"parc": 0
+},
+"241": {
+"ap": "Computador",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"242": {
+"ap": "Celular",
+"cidade": "Porto Alegre",
+"uf": "Rio Grande do Sul",
+"parc": 1
+},
+"243": {
+"ap": "Celular",
+"cidade": "Curitiba",
+"uf": "Paraná",
+"parc": 0
+},
+"244": {
+"ap": "Celular",
+"cidade": "Curitiba",
+"uf": "Paraná",
+"parc": 0
+},
+"245": {
+"ap": "Celular",
+"cidade": "Contagem",
+"uf": "Minas Gerais",
+"parc": 0
+},
+"246": {
+"ap": "Celular",
+"cidade": "Teresina",
+"uf": "Piauí",
+"parc": 3
+},
+"247": {
+"ap": "Celular",
+"cidade": "Santo André",
+"uf": "São Paulo",
+"parc": 0
+},
+"248": {
+"ap": "Celular",
+"cidade": "Manaus",
+"uf": "Amazonas",
+"parc": 0
+},
+"249": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 0
+},
+"250": {
+"ap": "Celular",
+"cidade": "Jaguariúna",
+"uf": "São Paulo",
+"parc": 0
+},
+"251": {
+"ap": "Celular",
+"cidade": "Lages",
+"uf": "Santa Catarina",
+"parc": 1
+},
+"252": {
+"ap": "Celular",
+"cidade": "Palhoça",
+"uf": "Santa Catarina",
+"parc": 0
+},
+"253": {
+"ap": "Celular",
+"cidade": "Florianópolis",
+"uf": "Santa Catarina",
+"parc": 3
+},
+"254": {
+"ap": "Celular",
+"cidade": "Belo Horizonte",
+"uf": "Minas Gerais",
+"parc": 1
+},
+"255": {
+"ap": "Celular",
+"cidade": "Guajará-Mirim",
+"uf": "Rondônia",
+"parc": 0
+},
+"256": {
+"ap": "Celular",
+"cidade": "Rio Claro",
+"uf": "São Paulo",
+"parc": 0
+},
+"257": {
+"ap": "Celular",
+"cidade": "Nossa Senhora do Socorro",
+"uf": "Sergipe",
+"parc": 0
+},
+"258": {
+"ap": "Celular",
+"cidade": "São José dos Pinhais",
+"uf": "Paraná",
+"parc": 0
+},
+"259": {
+"ap": "Celular",
+"cidade": "Mogi das Cruzes",
+"uf": "São Paulo",
+"parc": 1
+},
+"260": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 0
+},
+"261": {
+"ap": "Celular",
+"cidade": "Valinhos",
+"uf": "São Paulo",
+"parc": 0
+},
+"262": {
+"ap": "Celular",
+"cidade": "Belo Horizonte",
+"uf": "Minas Gerais",
+"parc": 0
+},
+"263": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 0
+},
+"264": {
+"ap": "Celular",
+"cidade": "Barra Velha",
+"uf": "Santa Catarina",
+"parc": 0
+},
+"265": {
+"ap": "Celular",
+"cidade": "Barueri",
+"uf": "São Paulo",
+"parc": 0
+},
+"266": {
+"ap": "Celular",
+"cidade": "Campinas",
+"uf": "São Paulo",
+"parc": 0
+},
+"267": {
+"ap": "Celular",
+"cidade": "Artur Nogueira",
+"uf": "São Paulo",
+"parc": 2
+},
+"268": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 0
+},
+"269": {
+"ap": "Computador",
+"cidade": "Uberaba",
+"uf": "Minas Gerais",
+"parc": 1
+},
+"270": {
+"ap": "Celular",
+"cidade": "Caxias do Sul",
+"uf": "Rio Grande do Sul",
+"parc": 1
+},
+"271": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"272": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"273": {
+"ap": "Celular",
+"cidade": "Juiz de Fora",
+"uf": "Minas Gerais",
+"parc": 1
+},
+"274": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 2
+},
+"275": {
+"ap": "Computador",
+"cidade": "Santa Maria",
+"uf": "Rio Grande do Sul",
+"parc": 1
+},
+"276": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"277": {
+"ap": "Celular",
+"cidade": "Canoinhas",
+"uf": "Santa Catarina",
+"parc": 0
+},
+"278": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"279": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"280": {
+"ap": "Celular",
+"cidade": "Goiânia",
+"uf": "Goiás",
+"parc": 1
+},
+"281": {
+"ap": "Celular",
+"cidade": "Santos",
+"uf": "São Paulo",
+"parc": 0
+},
+"282": {
+"ap": "Celular",
+"cidade": "Domingos Martins",
+"uf": "Espírito Santo",
+"parc": 0
+},
+"283": {
+"ap": "Celular",
+"cidade": "Novo Hamburgo",
+"uf": "Rio Grande do Sul",
+"parc": 0
+},
+"284": {
+"ap": "Computador",
+"cidade": "Brasília",
+"uf": "Distrito Federal",
+"parc": 0
+},
+"285": {
+"ap": "Computador",
+"cidade": "Salvador",
+"uf": "Bahia",
+"parc": 0
+},
+"286": {
+"ap": "Computador",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 2
+},
+"287": {
+"ap": "Computador",
+"cidade": "Pelotas",
+"uf": "Rio Grande do Sul",
+"parc": 2
+},
+"288": {
+"ap": "Celular",
+"cidade": "Salvador",
+"uf": "Bahia",
+"parc": 0
+},
+"289": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"290": {
+"ap": "Celular",
+"cidade": "Curitiba",
+"uf": "Paraná",
+"parc": 0
+},
+"291": {
+"ap": "Celular",
+"cidade": "Brasília",
+"uf": "Distrito Federal",
+"parc": 1
+},
+"292": {
+"ap": "Celular",
+"cidade": "Garça",
+"uf": "São Paulo",
+"parc": 1
+},
+"293": {
+"ap": "Celular",
+"cidade": "Parnamirim",
+"uf": "Rio Grande do Norte",
+"parc": 0
+},
+"294": {
+"ap": "Celular",
+"cidade": "Timbó",
+"uf": "Santa Catarina",
+"parc": 0
+},
+"295": {
+"ap": "Celular",
+"cidade": "Timbó",
+"uf": "Santa Catarina",
+"parc": 0
+},
+"296": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 2
+},
+"297": {
+"ap": "Celular",
+"cidade": "Florianópolis",
+"uf": "Santa Catarina",
+"parc": 0
+},
+"298": {
+"ap": "Computador",
+"cidade": "Zé Doca",
+"uf": "Maranhão",
+"parc": 1
+},
+"299": {
+"ap": "Celular",
+"cidade": "Itu",
+"uf": "São Paulo",
+"parc": 0
+},
+"300": {
+"ap": "Celular",
+"cidade": "Janaúba",
+"uf": "Minas Gerais",
+"parc": 1
+},
+"301": {
+"ap": "Celular",
+"cidade": "Fortaleza",
+"uf": "Ceará",
+"parc": 1
+},
+"302": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"303": {
+"ap": "Computador",
+"cidade": "Fortaleza",
+"uf": "Ceará",
+"parc": 3
+},
+"304": {
+"ap": "Celular",
+"cidade": "Catanduva",
+"uf": "São Paulo",
+"parc": 0
+},
+"305": {
+"ap": "Celular",
+"cidade": "Santos",
+"uf": "São Paulo",
+"parc": 1
+},
+"306": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 2
+},
+"307": {
+"ap": "Celular",
+"cidade": "Curitiba",
+"uf": "Paraná",
+"parc": 0
+},
+"308": {
+"ap": "Celular",
+"cidade": "São Caetano do Sul",
+"uf": "São Paulo",
+"parc": 0
+},
+"309": {
+"ap": "Celular",
+"cidade": "Canoas",
+"uf": "Rio Grande do Sul",
+"parc": 0
+},
+"310": {
+"ap": "Celular",
+"cidade": "Guaíba",
+"uf": "Rio Grande do Sul",
+"parc": 0
+},
+"311": {
+"ap": "Celular",
+"cidade": "Indaiatuba",
+"uf": "São Paulo",
+"parc": 0
+},
+"312": {
+"ap": "Celular",
+"cidade": "Cardoso",
+"uf": "São Paulo",
+"parc": 2
+},
+"313": {
+"ap": "Celular",
+"cidade": "Janaúba",
+"uf": "Minas Gerais",
+"parc": 1
+},
+"314": {
+"ap": "Computador",
+"cidade": "Bombinhas",
+"uf": "Santa Catarina",
+"parc": 1
+},
+"315": {
+"ap": "Celular",
+"cidade": "Maringá",
+"uf": "Paraná",
+"parc": 0
+},
+"316": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"317": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 0
+},
+"318": {
+"ap": "Celular",
+"cidade": "Bauru",
+"uf": "São Paulo",
+"parc": 3
+},
+"319": {
+"ap": "Celular",
+"cidade": "Espírito Santo do Pinhal",
+"uf": "São Paulo",
+"parc": 0
+},
+"320": {
+"ap": "Celular",
+"cidade": "Teixeira de Freitas",
+"uf": "Bahia",
+"parc": 1
+},
+"321": {
+"ap": "Computador",
+"cidade": "Taubaté",
+"uf": "São Paulo",
+"parc": 0
+},
+"322": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 2
+},
+"323": {
+"ap": "Celular",
+"cidade": "Porto Alegre",
+"uf": "Rio Grande do Sul",
+"parc": 0
+},
+"324": {
+"ap": "Computador",
+"cidade": "Salvador",
+"uf": "Bahia",
+"parc": 3
+},
+"325": {
+"ap": "Computador",
+"cidade": "Toledo",
+"uf": "Paraná",
+"parc": 2
+},
+"326": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"327": {
+"ap": "Computador",
+"cidade": "São Luís",
+"uf": "Maranhão",
+"parc": 1
+},
+"328": {
+"ap": "Computador",
+"cidade": "Fortaleza",
+"uf": "Ceará",
+"parc": 1
+},
+"329": {
+"ap": "Celular",
+"cidade": "Belo Horizonte",
+"uf": "Minas Gerais",
+"parc": 2
+},
+"330": {
+"ap": "Celular",
+"cidade": "Brasília",
+"uf": "Distrito Federal",
+"parc": 0
+},
+"331": {
+"ap": "Computador",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 2
+},
+"332": {
+"ap": "Computador",
+"cidade": "Zé Doca",
+"uf": "Maranhão",
+"parc": 2
+}
+}
