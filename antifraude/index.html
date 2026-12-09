@@ -100,7 +100,7 @@ footer .gm b{font-family:Montserrat,Inter;font-weight:800;color:var(--ink2);lett
   <div class="top-tt"><b>Antifraude</b><span id="frescor"></span></div>
   <div class="ctrl">
     <div class="seg" id="per"><button data-p="7">7 dias</button><button data-p="30">30 dias</button><button data-p="mes">Este mês</button><button data-p="tudo" class="on">Tudo</button></div>
-    <div class="seg" id="tp"><button data-t="tudo" class="on">Pedidos + carrinhos</button><button data-t="pedido">Só pedidos</button><button data-t="carrinho">Só carrinhos</button></div>
+    <div class="seg" id="tp"><button data-t="pedido" class="on">Pedidos</button><button data-t="carrinho">Carrinhos abandonados</button></div>
     <div class="seg" id="pg"><button data-g="todos" class="on">Todos</button><button data-g="Cartão">Cartão</button><button data-g="Pix">Pix</button></div>
     <a class="btn" href="#comparar">Comparar</a> <a class="btn" href="../">Painel de vendas</a>
     <button class="btn" id="sair" hidden>Sair</button>
@@ -109,8 +109,8 @@ footer .gm b{font-family:Montserrat,Inter;font-weight:800;color:var(--ink2);lett
 
 <main>
 <section>
-  <h2>Pedidos, tentativas e risco</h2>
-  <div class="sub">Cada pedido ganha pontos por sinal suspeito (explicados no fim da página). Clique numa linha para ver tudo do pedido. Pedido Pix não tem risco de contestação: o dinheiro já caiu. Os carrinhos abandonados (últimos 30 dias, guardados pela Nuvemshop) mostram quem tentou pagar e teve o cartão recusado.</div>
+  <h2 id="tit">Pedidos e risco</h2>
+  <div class="sub">Cada pedido ganha pontos por sinal suspeito (explicados no fim da página). Clique numa linha para ver tudo do pedido. Pedido Pix não tem risco de contestação: o dinheiro já caiu. Os carrinhos abandonados ficam na aba própria (botão no topo) e também entram nos cruzamentos: tentativas recusadas, mesmo IP, endereço ou nome.</div>
   <div class="kpis" id="kpis"></div>
   <div class="card">
     <div class="barra"><input class="search" id="busca" placeholder="Buscar pedido, nome, e-mail, CPF, cidade, IP…"><span class="mut" id="cont"></span></div>
@@ -166,19 +166,19 @@ const dBR = s => s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4);
 const fCPF = c => c && c.length===11 ? c.slice(0,3)+'.'+c.slice(3,6)+'.'+c.slice(6,9)+'-'+c.slice(9) : (c||'');
 const fTel = t => t ? '('+t.slice(0,2)+') '+t.slice(2) : '';
 const ORD = {'Golpe':0,'Alto':1,'Médio':2,'Baixo':3,'Sem sinais':4,'Confirmado ok':5,'Teste da loja':6};
-let D, S = {tp:'tudo', per:'tudo', pg:'todos', risco:null, ord:{k:'num', asc:false}};
+let D, S = {tp:'pedido', per:'tudo', pg:'todos', risco:null, ord:{k:'num', asc:false}};
 
 function filtrados(){
   const ult = D.pedidos.length ? D.pedidos[D.pedidos.length-1].data : '';
   const ini = S.per==='tudo' ? '' : S.per==='mes' ? ult.slice(0,8)+'01' : (() => { const d=new Date(ult+'T12:00'); d.setDate(d.getDate()-(+S.per-1)); return d.toISOString().slice(0,10); })();
   const q = ($('#busca').value||'').toLowerCase().replace(/[.\-()\s]/g,'');
-  return D.pedidos.filter(p => p.data>=ini && (S.tp==='tudo'||p.tipo===S.tp) && (S.pg==='todos'||p.pag===S.pg)).filter(p => !S.risco || (S.risco==='alto' ? ['Golpe','Alto'].includes(p.risco) : S.risco==='Sem sinais' ? ['Sem sinais','Confirmado ok','Teste da loja'].includes(p.risco) : p.risco===S.risco))
+  return D.pedidos.filter(p => p.data>=ini && p.tipo===S.tp && (S.tp==='carrinho'||S.pg==='todos'||p.pag===S.pg)).filter(p => !S.risco || (S.risco==='alto' ? ['Golpe','Alto'].includes(p.risco) : S.risco==='Sem sinais' ? ['Sem sinais','Confirmado ok','Teste da loja'].includes(p.risco) : p.risco===S.risco))
     .filter(p => !q || [ '#'+p.num, p.nome, p.email, p.cpf, p.tel, p.cidade, p.uf, p.ip, p.cartao ].join(' ').toLowerCase().replace(/[.\-()\s]/g,'').includes(q));
 }
 function kpis(base){
   const c = r => base.filter(p => r(p));
   const soma = a => a.reduce((s,p)=>s+p.total,0);
-  const K = [[S.tp==='carrinho'?'Carrinhos':S.tp==='pedido'?'Pedidos':'Pedidos e carrinhos', base, null, ''], ['Golpe / alto risco', c(p=>['Golpe','Alto'].includes(p.risco)), 'alto', 'k-alto'],
+  const K = [[S.tp==='carrinho'?'Carrinhos':'Pedidos', base, null, ''], ['Golpe / alto risco', c(p=>['Golpe','Alto'].includes(p.risco)), 'alto', 'k-alto'],
     ['Médio risco', c(p=>p.risco==='Médio'), 'Médio', 'k-medio'], ['Baixo risco', c(p=>p.risco==='Baixo'), 'Baixo', 'k-baixo'], ['Sem sinais', c(p=>['Sem sinais','Confirmado ok','Teste da loja'].includes(p.risco)), 'Sem sinais', '']];
   $('#kpis').innerHTML = K.map(([t,a,r,cl]) => `<div class="kpi ${cl} ${S.risco===r&&r?'on':''}" data-r="${r||''}"><div class="kl">${t}</div><div class="kv">${a.length}</div><div class="kd">${brl(soma(a))}</div></div>`).join('');
   document.querySelectorAll('.kpi').forEach(k => k.onclick = () => { const r=k.dataset.r||null; S.risco = S.risco===r ? null : r; desenhar(); });
@@ -279,6 +279,9 @@ function comparar(){
   document.querySelectorAll('#tab .sel').forEach(c => c.checked = SEL.has(+c.dataset.s));
 }
 function desenhar(){
+  $('#tit').textContent = S.tp==='carrinho' ? 'Carrinhos abandonados' : 'Pedidos e risco';
+  $('#pg').style.display = S.tp==='carrinho' ? 'none' : '';
+  COLS[1][1] = S.tp==='carrinho' ? 'Carrinho' : 'Pedido';
   const base = filtrados();
   kpis(D.pedidos.filter(p => { const s=S.risco; S.risco=null; const ok=filtrados().includes(p); S.risco=s; return ok; }));
   tabela(base);
