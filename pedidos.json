@@ -1,4 +1,217 @@
 {
+ "330": {
+  "num": 330,
+  "data": "2026-12-09",
+  "hora": "09:07",
+  "cliente": "Ana C.",
+  "cliente_id": "65bffabca5",
+  "total": 49.78,
+  "unidades": 1,
+  "status": "Recebido",
+  "pagamento": "Getnet - Pix",
+  "envio_status": "Enviada",
+  "envio": "Frete fixo",
+  "itens": [
+   {
+    "produto": "COLEIRA FLORECER",
+    "variante": "M",
+    "sku": "354290583M",
+    "qtd": 1,
+    "preco": 36.79,
+    "total": 36.79
+   }
+  ]
+ },
+ "329": {
+  "num": 329,
+  "data": "2026-12-09",
+  "hora": "07:19",
+  "cliente": "Kelly R.",
+  "cliente_id": "3f630e468e",
+  "total": 367.33,
+  "unidades": 6,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Por embalar",
+  "envio": "Frete fixo",
+  "itens": [
+   {
+    "produto": "GUIA FLORECER",
+    "variante": "G",
+    "sku": "354290557G",
+    "qtd": 1,
+    "preco": 60.79,
+    "total": 60.79
+   },
+   {
+    "produto": "COLEIRA FLORECER",
+    "variante": "M",
+    "sku": "354290583M",
+    "qtd": 1,
+    "preco": 36.79,
+    "total": 36.79
+   },
+   {
+    "produto": "PEITORAL H FLORECER",
+    "variante": "M",
+    "sku": "354290538M",
+    "qtd": 1,
+    "preco": 63.99,
+    "total": 63.99
+   },
+   {
+    "produto": "ADAPTADOR DE CINTO DE SEGURANÇA ECO",
+    "variante": "Único",
+    "sku": "TCH0061",
+    "qtd": 1,
+    "preco": 47.99,
+    "total": 47.99
+   },
+   {
+    "produto": "PEITORAL H ECO",
+    "variante": "P",
+    "sku": "354290796P",
+    "qtd": 1,
+    "preco": 55.99,
+    "total": 55.99
+   },
+   {
+    "produto": "PEITORAL H + GUIA SUNNY PP",
+    "variante": "",
+    "sku": "TCH0029",
+    "qtd": 1,
+    "preco": 88.79,
+    "total": 88.79
+   }
+  ]
+ },
+ "328": {
+  "num": 328,
+  "data": "2026-12-08",
+  "hora": "20:58",
+  "cliente": "Sara F.",
+  "cliente_id": "57b51b58ff",
+  "total": 1031.56,
+  "unidades": 14,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Por embalar",
+  "envio": "Frete fixo",
+  "itens": [
+   {
+    "produto": "COLEIRA HAPPY",
+    "variante": "PP",
+    "sku": "354290743PP",
+    "qtd": 1,
+    "preco": 36.79,
+    "total": 36.79
+   },
+   {
+    "produto": "COLEIRA CIRCUS",
+    "variante": "PP",
+    "sku": "354290578PP",
+    "qtd": 1,
+    "preco": 36.79,
+    "total": 36.79
+   },
+   {
+    "produto": "CONJUNTO PEITORAL+ GUIA AMARELINDO",
+    "variante": "Único",
+    "sku": "TCH0067",
+    "qtd": 1,
+    "preco": 73.52,
+    "total": 73.52
+   },
+   {
+    "produto": "CONJUNTO PEITORAL+ GUIA NEOPRENE LOVERS",
+    "variante": "Único",
+    "sku": "TCH0042",
+    "qtd": 1,
+    "preco": 119.92,
+    "total": 119.92
+   },
+   {
+    "produto": "CONJUNTO PEITORAL+ GUIA NEOPRENE POA POA",
+    "variante": "Único",
+    "sku": "TCH0041",
+    "qtd": 1,
+    "preco": 119.92,
+    "total": 119.92
+   },
+   {
+    "produto": "PEITORAL H + GUIA LOLLA PP",
+    "variante": "",
+    "sku": "TCH0026",
+    "qtd": 1,
+    "preco": 88.79,
+    "total": 88.79
+   },
+   {
+    "produto": "PEITORAL H + GUIA LARANJINHA PP",
+    "variante": "",
+    "sku": "TCH0030",
+    "qtd": 1,
+    "preco": 88.79,
+    "total": 88.79
+   },
+   {
+    "produto": "CONJUNTO PEITORAL+ GUIA NEOPRENE TECHNO",
+    "variante": "Único",
+    "sku": "TCH0009",
+    "qtd": 1,
+    "preco": 119.92,
+    "total": 119.92
+   },
+   {
+    "produto": "CONJUNTO PEITORAL+ GUIA ROSA",
+    "variante": "Único",
+    "sku": "TCH0066",
+    "qtd": 1,
+    "preco": 73.52,
+    "total": 73.52
+   },
+   {
+    "produto": "CONJUNTO PEITORAL+ GUIA TECHNO",
+    "variante": "Único",
+    "sku": "TCH0019",
+    "qtd": 1,
+    "preco": 73.52,
+    "total": 73.52
+   },
+   {
+    "produto": "CONJUNTO PEITORAL+ GUIA FLORECER",
+    "variante": "Único",
+    "sku": "TCH0018",
+    "qtd": 1,
+    "preco": 73.52,
+    "total": 73.52
+   },
+   {
+    "produto": "COLEIRA DE GATO TECHNO",
+    "variante": "Único",
+    "sku": "TCH0016",
+    "qtd": 1,
+    "preco": 39.99,
+    "total": 39.99
+   },
+   {
+    "produto": "COLEIRA FLORECER",
+    "variante": "PP",
+    "sku": "354290583PP",
+    "qtd": 1,
+    "preco": 36.79,
+    "total": 36.79
+   },
+   {
+    "produto": "COLEIRA TECHNO",
+    "variante": "PP",
+    "sku": "354290588PP",
+    "qtd": 1,
+    "preco": 36.79,
+    "total": 36.79
+   }
+  ]
+ },
  "327": {
   "num": 327,
   "data": "2026-12-08",
@@ -9,7 +222,7 @@
   "unidades": 9,
   "status": "Recebido",
   "pagamento": "Getnet - Cartão de crédito",
-  "envio_status": "Por embalar",
+  "envio_status": "Enviada",
   "envio": "Frete fixo",
   "itens": [
    {
