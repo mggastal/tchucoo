@@ -131,7 +131,7 @@ def main():
             dev=hashlib.sha256(g['dev'].encode()).hexdigest()[:10] if g.get('dev') and not fb else '',
             ip16='.'.join(g['ip'].split('.')[:2]) if g.get('ip') and not fb else '',
             itens=[[i[0], i[1] or '', i[2]] for i in c.get('itens', [])], unid=sum(i[2] for i in c.get('itens', [])),
-            veredito=ver.get(cid, ''), sinais=[], tipo='carrinho', ref=f'carrinho {dt.strftime("%d/%m")} {(c.get("nome") or "").split(" ")[0]}',
+            veredito=ver.get(cid, ''), sinais=[], tipo='carrinho', ref=f'carrinho #{cid} de {dt.strftime("%d/%m")}, {(c.get("nome") or "").split(" ")[0]}',
             tent=int(pay.get('n') or 0)))
     corte_data = next((p['data'] for p in P if p['tipo'] == 'pedido' and p['num'] == corte), '9999')
     P.sort(key=lambda p: (p['data'], p['hora']))

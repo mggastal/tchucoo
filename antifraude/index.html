@@ -186,7 +186,7 @@ function kpis(base){
 const SEL = new Set();
 const COLS = [
   ['sel','✓', p=>`<input type="checkbox" class="sel" data-s="${p.num}" ${SEL.has(p.num)?'checked':''}>`, p=>SEL.has(p.num)?1:0],
-  ['num','Pedido', p=>p.tipo==='carrinho'?`<b style="color:var(--amb)">Carrinho</b><div class="mut">${dBR(p.data)} ${p.hora}</div>`:`<b>#${p.num}</b><div class="mut">${dBR(p.data)} ${p.hora}</div>`, p=>p.data+p.hora],
+  ['num','Pedido', p=>p.tipo==='carrinho'?`<b style="color:var(--amb)">Carrinho</b><div class="mut">#${p.num}</div><div class="mut">${dBR(p.data)} ${p.hora}</div>`:`<b>#${p.num}</b><div class="mut">${dBR(p.data)} ${p.hora}</div>`, p=>p.data+p.hora],
   ['risco','Risco', p=>`<span class="tag r-${p.risco.split(' ')[0]}">${p.risco}</span>${p.pontos?`<div class="mut">${p.pontos} pts</div>`:''}`, p=>ORD[p.risco]*100-p.pontos],
   ['nome','Cliente', p=>esc(p.nome)+`<div class="mut">${esc(p.cidade)} / ${p.uf}</div>`, p=>p.nome],
   ['email','E-mail', p=>`<span class="${p.sinais.some(s=>['dom','serie','mail'].includes(s[0]))?'bad':''}">${esc(p.email)}</span>`, p=>p.email, 'mail'],
@@ -214,7 +214,7 @@ function detalhe(n){
     ['Comprou pelo', p.ap||'–'], ...(p.tipo==='carrinho'?[['Tentativas', p.tent?p.tent+' recusada(s)':'não tentou pagar']]:[]), ['Pagamento', p.pag==='Pix'?'Pix':`Cartão ${p.bandeira} em ${p.parc}x`+(p.validade&&p.validade!=='/'?` · validade ${p.validade}`:'')+(p.cartao?` · cartão ${p.cartao}`:'')],
     ['IP', p.pag==='Pix'?'Pix não registra IP':(p.ip?(p.aparelho==='registrado'?p.ip:p.ip+' (servidor da integração, não é o cliente)'):'sem log')], ['Aparelho', p.pag==='Pix'?'Pix não registra':p.aparelho],
     ['Total', brl(p.total)+` · ${p.unid} unidades`], ['Envio', esc(p.envio)||'–'], ['Contestações', p.disputas||'nenhuma']];
-  $('#detPn').innerHTML = `<button class="btn x" onclick="det.classList.remove('on')">Fechar</button><h3>${p.tipo==='carrinho'?'Carrinho abandonado':'#'+p.num} · <span class="tag r-${p.risco.split(' ')[0]}">${p.risco}</span></h3><div class="mut">${p.pontos} pontos</div>
+  $('#detPn').innerHTML = `<button class="btn x" onclick="det.classList.remove('on')">Fechar</button><h3>${p.tipo==='carrinho'?'Carrinho abandonado #'+p.num:'#'+p.num} · <span class="tag r-${p.risco.split(' ')[0]}">${p.risco}</span></h3><div class="mut">${p.pontos} pontos</div>
     <dl>${L.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
     <b>Sinais</b>${p.sinais.length?'<ul>'+p.sinais.map(s=>`<li>${esc(s[1])} <span class="mut">(${s[2]} pt${s[2]>1?'s':''})</span></li>`).join('')+'</ul>':'<p class="mut">Nenhum.</p>'}
     <b>Produtos</b>${p.itens.length?'<ul>'+p.itens.map(i=>`<li>${i[2]>1?i[2]+'× ':''}${esc(i[0].toLowerCase())}${i[1]&&i[1]!=='Único'?' ('+esc(i[1])+')':''}</li>`).join('')+'</ul>':'<p class="mut">Sem detalhe dos produtos.</p>'}
