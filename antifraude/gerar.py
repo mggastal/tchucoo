@@ -192,7 +192,9 @@ def main():
         elif p['cpf_reg'] and p['uf'] and p['uf'] not in p['cpf_reg']:
             sinal(p, 'cpfuf', f'CPF emitido em {"/".join(p["cpf_reg"])} e endereço em {p["uf"]}', 1)
         if p['pag'] == 'Cartão' and p['parc'] == 1 and p['total'] >= 250:
-            sinal(p, '1x', f'Cartão em 1x com ticket alto ({brl(p["total"])})', 2 if p['total'] >= 500 else 1)
+            sinal(p, '1x', f'Cartão em 1x com ticket alto ({brl(p["total"])})', 3 if p['total'] >= 500 else 1)
+            if p['ap'] == 'Computador':
+                sinal(p, 'pc', 'Cartão em 1x pelo computador com ticket alto (perfil dos maiores golpes: #132, #327, #328)', 1)
         linhas = p['itens']
         if len(linhas) >= 6 and all(q == 1 for _, _, q in linhas) and p['pag'] == 'Cartão' and p['parc'] == 1:
             sinal(p, 'cada', f'Carrinho "uma de cada": {len(linhas)} peças diferentes, 1 de cada, em 1x', 1)
