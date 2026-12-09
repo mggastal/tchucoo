@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>tchucoo · Antifraude</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FDFBF8;--paper:#FFFFFF;--ink:#241612;--ink2:#5E5047;--muted:#8C7D71;--line:#EDE4D8;--gold:#AB8458;--gold-soft:#F4ECE1;--maroon:#5B1318;
+--red:#B03A2E;--redbg:#FBEAE7;--amb:#9A5B0B;--ambbg:#FDF1DE;--ylw:#7A6A12;--ylwbg:#FAF5DC;--grn:#2F7D4F;--grnbg:#E6F3EB;--blu:#2D5C99;--blubg:#E7EEF8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.45}
+.kv,h2{font-family:'Baloo 2',Inter,sans-serif}
+header.top{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top-in{max-width:1400px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.top-in img{height:30px}
+.top-tt{display:flex;flex-direction:column}
+.top-tt b{font-family:'Baloo 2';font-size:18px;font-weight:600;color:var(--maroon);line-height:1}
+.top-tt span{font-size:11.5px;color:var(--muted)}
+.ctrl{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:var(--gold-soft);border-radius:9px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:600 12px Inter;color:var(--ink2);padding:6px 10px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--paper);color:var(--maroon);box-shadow:0 1px 3px rgba(60,30,10,.12)}
+.btn{border:1px solid var(--line);background:var(--paper);font:600 12px Inter;color:var(--ink2);padding:7px 11px;border-radius:8px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--gold);color:var(--maroon)}
+main{max-width:1400px;margin:0 auto;padding:18px 20px 40px}
+section{margin-bottom:30px}
+h2{font-size:21px;font-weight:600;color:var(--maroon);margin-bottom:2px}
+.sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
+.kpi .kl{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi .kv{font-size:27px;font-weight:600;line-height:1.15;margin-top:4px}
+.kpi .kd{font-size:12px;color:var(--muted)}
+.kpi.on{outline:2px solid var(--gold)}
+.k-golpe .kv{color:var(--red)} .k-alto .kv{color:var(--red)} .k-medio .kv{color:var(--amb)} .k-baixo .kv{color:var(--ylw)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.search{font:500 13px Inter;border:1px solid var(--line);border-radius:9px;padding:8px 11px;width:320px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;user-select:none;white-space:nowrap;position:sticky;top:0;background:var(--paper)}
+th:hover{color:var(--maroon)} th.asc::after{content:' ▲'} th.desc::after{content:' ▼'}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer} tbody tr:hover td{background:#FBF7F1}
+td.mail{word-break:break-all;min-width:140px}
+.mut{color:var(--muted);font-size:11.5px}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.r-Golpe{background:var(--red);color:#fff} .r-Alto{background:var(--redbg);color:var(--red)} .r-Médio{background:var(--ambbg);color:var(--amb)}
+.r-Teste{background:#EEE;color:#666} .r-Baixo{background:var(--ylwbg);color:var(--ylw)} .r-Sem{background:var(--grnbg);color:var(--grn)} .r-Confirmado{background:var(--grnbg);color:var(--grn)}
+.pix{background:var(--blubg);color:var(--blu)}
+.chips span{display:inline-block;margin:1px 3px 1px 0;padding:1px 6px;border-radius:6px;font-size:11px;background:var(--gold-soft);color:var(--ink2)}
+.chips span.p3{background:var(--redbg);color:var(--red)} .chips span.p2{background:var(--ambbg);color:var(--amb)}
+.bad{color:var(--red);font-weight:600} .ok{color:var(--grn)}
+#det{position:fixed;inset:0;background:rgba(36,22,18,.35);display:none;z-index:50}
+#det.on{display:block}
+#det .pn{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:var(--paper);padding:22px;overflow:auto;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+#det h3{font-family:'Baloo 2';color:var(--maroon);font-size:20px;margin-bottom:4px}
+#det dl{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;margin:14px 0;font-size:13px}
+#det dt{color:var(--muted)} #det dd{word-break:break-word}
+#det ul{padding-left:18px;margin:6px 0} #det li{margin:4px 0}
+#det .x{float:right}
+.grp{border-top:1px solid var(--line);padding:9px 0;font-size:13px}
+.como li{margin:6px 0} .como{padding-left:18px;font-size:13px;color:var(--ink2)}
+#porta,#carregando{max-width:380px;margin:90px auto;text-align:center}
+#porta form{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px}
+#porta input[type=password]{font:500 14px Inter;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+#porta button{background:var(--maroon);color:#fff;border:0;border-radius:9px;padding:10px;font:600 14px Inter;cursor:pointer}
+#porta label{font-size:12.5px;color:var(--muted)}
+#erro{color:var(--red);font-size:12.5px;min-height:16px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+footer .gm b{font-family:Montserrat,Inter;font-weight:800;color:var(--ink2);letter-spacing:.08em}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.search{width:100%}}
+</style>
+</head>
+<body>
+<div id="carregando">Carregando…</div>
+<div id="porta" hidden>
+  <form id="fsenha">
+    <img src="../logo_dourado.png" alt="" style="height:34px;margin:0 auto">
+    <p>Painel restrito. Digite a senha para abrir.</p>
+    <input id="senha" type="password" autocomplete="current-password" placeholder="Senha" required>
+    <label><input type="checkbox" id="lembrar" checked> Lembrar neste computador</label>
+    <button>Entrar</button>
+    <div id="erro"></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+<header class="top"><div class="top-in">
+  <img src="../logo_dourado.png" alt="tchucoo">
+  <div class="top-tt"><b>Antifraude</b><span id="frescor"></span></div>
+  <div class="ctrl">
+    <div class="seg" id="per"><button data-p="7">7 dias</button><button data-p="30">30 dias</button><button data-p="mes">Este mês</button><button data-p="tudo" class="on">Tudo</button></div>
+    <div class="seg" id="pg"><button data-g="todos" class="on">Todos</button><button data-g="Cartão">Cartão</button><button data-g="Pix">Pix</button></div>
+    <a class="btn" href="../">Painel de vendas</a>
+    <button class="btn" id="sair" hidden>Sair</button>
+  </div>
+</div></header>
+
+<main>
+<section>
+  <h2>Pedidos e risco</h2>
+  <div class="sub">Cada pedido ganha pontos por sinal suspeito (explicados no fim da página). Clique numa linha para ver tudo do pedido. Pedido Pix não tem risco de contestação: o dinheiro já caiu.</div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card">
+    <div class="barra"><input class="search" id="busca" placeholder="Buscar pedido, nome, e-mail, CPF, cidade, IP…"><span class="mut" id="cont"></span></div>
+    <div style="max-height:70vh;overflow:auto"><table id="tab"></table></div>
+  </div>
+</section>
+
+<section>
+  <h2>Conexões</h2>
+  <div class="sub">Mesmo e-mail, telefone, CPF, cartão ou endereço usado por pessoas com nomes diferentes. Recompra da mesma pessoa não aparece aqui.</div>
+  <div class="card" id="grupos"></div>
+</section>
+
+<section>
+  <h2>Como ler os sinais</h2>
+  <div class="card"><ul class="como">
+    <li><b>Sem IP e sem aparelho do cliente (4 pts):</b> a Getnet registra o IP e a identificação do aparelho de quem paga. Quando o navegador esconde isso (robô, script ou navegador configurado para não deixar rastro), no lugar aparece o servidor da própria integração (IPs da Amazon como 3.86.72.138). Até <span id="corteTxt"></span> isso acontecia em todos os pedidos, porque a integração ainda não coletava; só conta como sinal depois disso.</li>
+    <li><b>Domínio de e-mail (4 pts se já usado em golpe, 1 pt se pouco comum):</b> golpistas usam e-mails descartáveis ou criados em série, como @euploading.com.</li>
+    <li><b>E-mail não tem relação com o nome (1 pt):</b> pode ser e-mail de um parente, mas aparece muito em compra com dados de outra pessoa.</li>
+    <li><b>Telefone de outro estado (2 pts):</b> DDD que não bate com o estado do endereço.</li>
+    <li><b>CPF (4 pts se inválido, 1 pt se emitido em outra região):</b> o penúltimo dígito do CPF mostra a região onde foi emitido. Muita gente se muda, por isso pesa pouco.</li>
+    <li><b>Cartão em 1x com ticket alto (1 pt a partir de R$ 250, 2 pts a partir de R$ 500):</b> quem usa cartão de outra pessoa não parcela.</li>
+    <li><b>Carrinho "uma de cada" em 1x, ou mesmo produto em vários tamanhos (1 pt cada):</b> perfil de quem compra para revender.</li>
+    <li><b>E-mails voltaram (1 pt):</b> o e-mail não existe ou foi digitado errado; a loja não tem como falar com a pessoa.</li>
+    <li><b>Mesmo dado com nome diferente (3 pts):</b> e-mail, telefone, CPF, cartão ou endereço repetido entre pessoas diferentes.</li>
+    <li><b>Ligado a golpe confirmado (4 pts):</b> compartilha algum dado com pedido marcado como golpe.</li>
+    <li><b>Outro pedido suspeito na mesma cidade em até 7 dias (1 pt).</b></li>
+    <li><b>Contestação registrada (5 pts).</b></li>
+    <li><b>Risco:</b> 5+ pontos = Alto · 3 a 4 = Médio · 1 a 2 = Baixo. "Golpe" e "Confirmado ok" são decisões manuais; "Teste da loja" são os pedidos de teste (nome Teste ou mesmo CPF deles). Os pontos são um alerta para conferir, não uma prova.</li>
+  </ul></div>
+</section>
+</main>
+<footer>Fontes: admin da Nuvemshop e logs de pagamento da Getnet. Dados pessoais de clientes: não compartilhar.<div class="gm" style="margin-top:6px">Desenvolvido por <b>GRIGOLETTI</b> MÍDIAS</div></footer>
+<div id="det"><div class="pn" id="detPn"></div></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const brl = v => 'R$ ' + (v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dBR = s => s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4);
+const fCPF = c => c && c.length===11 ? c.slice(0,3)+'.'+c.slice(3,6)+'.'+c.slice(6,9)+'-'+c.slice(9) : (c||'');
+const fTel = t => t ? '('+t.slice(0,2)+') '+t.slice(2) : '';
+const ORD = {'Golpe':0,'Alto':1,'Médio':2,'Baixo':3,'Sem sinais':4,'Confirmado ok':5,'Teste da loja':6};
+let D, S = {per:'tudo', pg:'todos', risco:null, ord:{k:'num', asc:false}};
+
+function filtrados(){
+  const ult = D.pedidos.length ? D.pedidos[D.pedidos.length-1].data : '';
+  const ini = S.per==='tudo' ? '' : S.per==='mes' ? ult.slice(0,8)+'01' : (() => { const d=new Date(ult+'T12:00'); d.setDate(d.getDate()-(+S.per-1)); return d.toISOString().slice(0,10); })();
+  const q = ($('#busca').value||'').toLowerCase().replace(/[.\-()\s]/g,'');
+  return D.pedidos.filter(p => p.data>=ini && (S.pg==='todos'||p.pag===S.pg)).filter(p => !S.risco || (S.risco==='alto' ? ['Golpe','Alto'].includes(p.risco) : S.risco==='Sem sinais' ? ['Sem sinais','Confirmado ok','Teste da loja'].includes(p.risco) : p.risco===S.risco))
+    .filter(p => !q || [ '#'+p.num, p.nome, p.email, p.cpf, p.tel, p.cidade, p.uf, p.ip, p.cartao ].join(' ').toLowerCase().replace(/[.\-()\s]/g,'').includes(q));
+}
+function kpis(base){
+  const c = r => base.filter(p => r(p));
+  const soma = a => a.reduce((s,p)=>s+p.total,0);
+  const K = [['Pedidos', base, null, ''], ['Golpe / alto risco', c(p=>['Golpe','Alto'].includes(p.risco)), 'alto', 'k-alto'],
+    ['Médio risco', c(p=>p.risco==='Médio'), 'Médio', 'k-medio'], ['Baixo risco', c(p=>p.risco==='Baixo'), 'Baixo', 'k-baixo'], ['Sem sinais', c(p=>['Sem sinais','Confirmado ok','Teste da loja'].includes(p.risco)), 'Sem sinais', '']];
+  $('#kpis').innerHTML = K.map(([t,a,r,cl]) => `<div class="kpi ${cl} ${S.risco===r&&r?'on':''}" data-r="${r||''}"><div class="kl">${t}</div><div class="kv">${a.length}</div><div class="kd">${brl(soma(a))}</div></div>`).join('');
+  document.querySelectorAll('.kpi').forEach(k => k.onclick = () => { const r=k.dataset.r||null; S.risco = S.risco===r ? null : r; desenhar(); });
+}
+const COLS = [
+  ['num','Pedido', p=>`<b>#${p.num}</b><div class="mut">${dBR(p.data)} ${p.hora}</div>`, p=>p.num],
+  ['risco','Risco', p=>`<span class="tag r-${p.risco.split(' ')[0]}">${p.risco}</span>${p.pontos?`<div class="mut">${p.pontos} pts</div>`:''}`, p=>ORD[p.risco]*100-p.pontos],
+  ['nome','Cliente', p=>esc(p.nome)+`<div class="mut">${esc(p.cidade)} / ${p.uf}</div>`, p=>p.nome],
+  ['email','E-mail', p=>`<span class="${p.sinais.some(s=>['dom','serie','mail'].includes(s[0]))?'bad':''}">${esc(p.email)}</span>`, p=>p.email, 'mail'],
+  ['tel','Telefone', p=>p.tel?`<span class="${p.ddd_uf&&p.ddd_uf!==p.uf?'bad':''}">${fTel(p.tel)}</span>`:'<span class="mut">sem</span>', p=>p.tel],
+  ['cpf','CPF', p=>fCPF(p.cpf)+(p.cpf_reg.length?`<div class="mut ${p.uf&&!p.cpf_reg.includes(p.uf)?'bad':''}">emitido ${p.cpf_reg.join('/')}</div>`:''), p=>p.cpf],
+  ['pag','Pagamento', p=>p.pag==='Pix'?'<span class="tag pix">Pix</span>':`${p.bandeira||'Cartão'} <b>${p.parc}x</b>`+(p.validade&&p.validade!=='/'?`<div class="mut">val. ${p.validade}</div>`:''), p=>p.pag+p.parc],
+  ['total','Total', p=>brl(p.total)+`<div class="mut">${p.unid} un.</div>`, p=>p.total, 'n'],
+  ['ip','IP / aparelho', p=>p.pag==='Pix'?'<span class="mut">Pix não registra</span>':(p.aparelho==='registrado'?`${p.ip}<div class="mut">${p.ap}</div>`:p.aparelho==='não enviado'?`<span class="${p.num>=D.corte_ip?'bad':'mut'}">não enviado</span><div class="mut">${p.ap}</div>`:`<span class="mut">sem log</span><div class="mut">${p.ap}</div>`), p=>p.ip],
+  ['sinais','Sinais', p=>`<div class="chips">${p.sinais.map(s=>`<span class="p${Math.min(s[2],3)}">${esc(s[1].split(' (')[0].split(':')[0])}</span>`).join('')}</div>`, p=>p.pontos],
+];
+function tabela(L){
+  const o = S.ord, col = COLS.find(c=>c[0]===o.k);
+  L = L.slice().sort((a,b)=>{ const x=col[3](a), y=col[3](b); const r = typeof x==='string' ? String(x).localeCompare(String(y),'pt-BR') : x-y; return o.asc?r:-r; });
+  $('#tab').innerHTML = '<thead><tr>'+COLS.map(c=>`<th data-k="${c[0]}" class="${o.k===c[0]?(o.asc?'asc':'desc'):''}">${c[1]}</th>`).join('')+'</tr></thead><tbody>'+
+    L.map(p=>'<tr data-n="'+p.num+'">'+COLS.map(c=>`<td class="${c[4]||''}">${c[2](p)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  document.querySelectorAll('#tab th').forEach(th => th.onclick = () => { const k=th.dataset.k; S.ord = {k, asc: S.ord.k===k ? !S.ord.asc : ['nome','email'].includes(k)}; desenhar(); });
+  document.querySelectorAll('#tab tbody tr').forEach(tr => tr.onclick = () => detalhe(+tr.dataset.n));
+  $('#cont').textContent = L.length + ' pedidos';
+}
+function detalhe(n){
+  const p = D.pedidos.find(x=>x.num===n);
+  const L = [['Data', dBR(p.data)+' '+p.hora], ['Cliente', esc(p.nome)], ['E-mail', esc(p.email)+(p.voltou?' <span class="bad">(e-mails voltaram)</span>':'')], ['Telefone', p.tel?fTel(p.tel)+(p.ddd_uf?` · DDD de ${p.ddd_uf}`:''):'não informado'],
+    ['CPF', fCPF(p.cpf)+(p.cpf_ok===false?' <span class="bad">inválido</span>':'')+(p.cpf_reg.length?` · emitido em ${p.cpf_reg.join('/')}`:'')], ['Endereço', esc([p.rua,p.bairro].filter(Boolean).join(' · '))+`<br>${esc(p.cidade)} / ${p.uf} · CEP ${esc(p.cep)}`],
+    ['Comprou pelo', p.ap||'–'], ['Pagamento', p.pag==='Pix'?'Pix':`Cartão ${p.bandeira} em ${p.parc}x`+(p.validade&&p.validade!=='/'?` · validade ${p.validade}`:'')+(p.cartao?` · cartão ${p.cartao}`:'')],
+    ['IP', p.pag==='Pix'?'Pix não registra IP':(p.ip?(p.aparelho==='registrado'?p.ip:p.ip+' (servidor da integração, não é o cliente)'):'sem log')], ['Aparelho', p.pag==='Pix'?'Pix não registra':p.aparelho],
+    ['Total', brl(p.total)+` · ${p.unid} unidades`], ['Envio', esc(p.envio)||'–'], ['Contestações', p.disputas||'nenhuma']];
+  $('#detPn').innerHTML = `<button class="btn x" onclick="det.classList.remove('on')">Fechar</button><h3>#${p.num} · <span class="tag r-${p.risco.split(' ')[0]}">${p.risco}</span></h3><div class="mut">${p.pontos} pontos</div>
+    <dl>${L.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
+    <b>Sinais</b>${p.sinais.length?'<ul>'+p.sinais.map(s=>`<li>${esc(s[1])} <span class="mut">(${s[2]} pt${s[2]>1?'s':''})</span></li>`).join('')+'</ul>':'<p class="mut">Nenhum.</p>'}
+    <b>Produtos</b>${p.itens.length?'<ul>'+p.itens.map(i=>`<li>${i[2]>1?i[2]+'× ':''}${esc(i[0].toLowerCase())}${i[1]&&i[1]!=='Único'?' ('+esc(i[1])+')':''}</li>`).join('')+'</ul>':'<p class="mut">Sem detalhe dos produtos.</p>'}
+    <p style="margin-top:12px"><a class="btn" target="_blank" href="https://tchucoo.lojavirtualnuvem.com.br/admin/orders/${p.id}">Abrir na Nuvemshop</a></p>`;
+  det.classList.add('on');
+}
+det.onclick = e => { if(e.target===det) det.classList.remove('on'); };
+function desenhar(){
+  const base = filtrados();
+  kpis(D.pedidos.filter(p => { const s=S.risco; S.risco=null; const ok=filtrados().includes(p); S.risco=s; return ok; }));
+  tabela(base);
+}
+function iniciar(dados){
+  D = dados;
+  $('#frescor').textContent = `Até o pedido #${D.ultimo} · atualizado ${D.gerado}`;
+  const c = D.pedidos.find(p=>p.num===D.corte_ip); $('#corteTxt').textContent = c ? `o pedido #${c.num} (${dBR(c.data)})` : 'novembro';
+  $('#grupos').innerHTML = D.grupos.length ? D.grupos.map(g=>`<div class="grp"><b>Mesmo ${g.tipo}</b> em ${g.pedidos.map(n=>`<a href="#" data-n="${n}">#${n}</a>`).join(', ')}: ${g.nomes.map(esc).join(' · ')}</div>`).join('') : '<span class="mut">Nenhuma conexão encontrada.</span>';
+  document.querySelectorAll('#grupos a').forEach(a => a.onclick = e => { e.preventDefault(); detalhe(+a.dataset.n); });
+  document.querySelectorAll('#per button').forEach(b => b.onclick = () => { S.per=b.dataset.p; document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x===b)); desenhar(); });
+  document.querySelectorAll('#pg button').forEach(b => b.onclick = () => { S.pg=b.dataset.g; document.querySelectorAll('#pg button').forEach(x=>x.classList.toggle('on',x===b)); desenhar(); });
+  $('#busca').oninput = desenhar;
+  $('#carregando').hidden = true; $('#porta').hidden = true; $('#app').hidden = false;
+  desenhar();
+}
+
+/* ---------- acesso (mesmo esquema do painel de campanhas) ---------- */
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+function cofre(modo, fn){
+  return new Promise((ok, falha) => {
+    const r = indexedDB.open('tchucoo-antifraude', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('k');
+    r.onerror = () => falha(r.error);
+    r.onsuccess = () => { const req = fn(r.result.transaction('k', modo).objectStore('k')); req.onsuccess = () => ok(req.result); req.onerror = () => falha(req.error); };
+  });
+}
+async function abrirSenha(chave, senha){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+  const aes = await crypto.subtle.deriveKey({name:'PBKDF2', salt:bytes(chave.priv.salt), iterations:chave.priv.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const pk = await crypto.subtle.decrypt({name:'AES-GCM', iv:bytes(chave.priv.iv)}, aes, bytes(chave.priv.data));
+  return crypto.subtle.importKey('pkcs8', pk, {name:'RSA-OAEP', hash:'SHA-256'}, false, ['decrypt']);
+}
+async function decifrar(pacote, priv){
+  const raw = await crypto.subtle.decrypt({name:'RSA-OAEP'}, priv, bytes(pacote.k));
+  const aes = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const gz = await crypto.subtle.decrypt({name:'AES-GCM', iv:bytes(pacote.iv)}, aes, bytes(pacote.data));
+  return new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+}
+(async () => {
+  const local = ['localhost','127.0.0.1'].includes(location.hostname);
+  try {
+    if (local && !location.search.includes('cifrado')) {
+      const r = await fetch('dados_local.json', {cache:'no-store'});
+      if (r.ok) return iniciar(await r.json());
+    }
+    const rk = await fetch('chave.json?t='+Date.now(), {cache:'no-store'});
+    if (!rk.ok) throw new Error('A senha deste painel ainda não foi definida.');
+    const chave = await rk.json();
+    const rd = await fetch('dados.enc.json?t='+Math.floor(Date.now()/6e4), {cache:'no-store'});
+    if (!rd.ok) throw new Error('Os dados ainda não foram gerados.');
+    const pacote = await rd.json();
+    $('#sair').onclick = async () => { try { await cofre('readwrite', s => s.delete('priv')); } catch(e){} location.reload(); };
+    const entrar = dados => { $('#sair').hidden = false; iniciar(dados); };
+    try { const g = await cofre('readonly', s => s.get('priv')); if (g) return entrar(await decifrar(pacote, g)); } catch(e){}
+    $('#carregando').hidden = true; $('#porta').hidden = false; $('#senha').focus();
+    $('#fsenha').onsubmit = async ev => {
+      ev.preventDefault(); $('#erro').textContent = 'Conferindo…';
+      let priv; try { priv = await abrirSenha(chave, $('#senha').value); } catch(e){ $('#erro').textContent = 'Senha incorreta.'; return; }
+      try {
+        const dados = await decifrar(pacote, priv);
+        if ($('#lembrar').checked) try { await cofre('readwrite', s => s.put(priv, 'priv')); await navigator.storage?.persist?.(); } catch(e){}
+        entrar(dados);
+      } catch(e){ $('#erro').textContent = 'Não consegui abrir os dados.'; console.error(e); }
+    };
+  } catch(e){ $('#carregando').hidden = false; $('#carregando').textContent = e.message; console.error(e); }
+})();
+</script>
+</body>
+</html>
