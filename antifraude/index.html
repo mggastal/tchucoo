@@ -300,7 +300,6 @@ function iniciar(dados){
     if (a!=='limpar') D.pedidos.filter(p => a==='golpe' ? p.risco==='Golpe' : ['Golpe','Alto','Médio'].includes(p.risco)).forEach(p=>SEL.add(p.num));
     comparar(); });
   $('#addN').onchange = () => { $('#addN').value.split(/[^0-9]+/).filter(Boolean).forEach(n=>SEL.add(+n)); $('#addN').value=''; comparar(); };
-  D.pedidos.filter(p => p.risco==='Golpe' || (p.tipo==='pedido' && ['Alto','Médio'].includes(p.risco))).forEach(p=>SEL.add(p.num));
   comparar();
   $('#carregando').hidden = true; $('#porta').hidden = true; $('#app').hidden = false;
   desenhar();
