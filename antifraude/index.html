@@ -8,6 +8,8 @@
 <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
 <style>
 :root{--bg:#FDFBF8;--paper:#FFFFFF;--ink:#241612;--ink2:#5E5047;--muted:#8C7D71;--line:#EDE4D8;--gold:#AB8458;--gold-soft:#F4ECE1;--maroon:#5B1318;
 --red:#B03A2E;--redbg:#FBEAE7;--amb:#9A5B0B;--ambbg:#FDF1DE;--ylw:#7A6A12;--ylwbg:#FAF5DC;--grn:#2F7D4F;--grnbg:#E6F3EB;--blu:#2D5C99;--blubg:#E7EEF8}
@@ -69,6 +71,11 @@ td.mail{word-break:break-all;min-width:140px}
 #lado td.rep{background:#FCE9C8}
 .par{border-top:1px solid var(--line);padding:9px 0;font-size:13px} .par b.f{font-size:15px}
 .par .chips span{background:var(--ambbg);color:var(--amb)} .par .chips span.p3{background:var(--redbg);color:var(--red)}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:14px} .gr .card h3{font:600 14px Inter;color:var(--maroon);margin-bottom:2px} .gr .card .mut{margin-bottom:8px;display:block}
+.cv{position:relative;height:260px}
+#alerta{border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:13.5px}
+#alerta.on{background:var(--redbg);color:var(--red);border:1px solid #F0C4BC} #alerta.off{background:var(--grnbg);color:var(--grn)}
+@media (max-width:1000px){.gr{grid-template-columns:1fr}}
 .como li{margin:6px 0} .como{padding-left:18px;font-size:13px;color:var(--ink2)}
 #porta,#carregando{max-width:380px;margin:90px auto;text-align:center}
 #porta form{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px}
@@ -102,7 +109,7 @@ footer .gm b{font-family:Montserrat,Inter;font-weight:800;color:var(--ink2);lett
     <div class="seg" id="per"><button data-p="7">7 dias</button><button data-p="30">30 dias</button><button data-p="mes">Este mês</button><button data-p="tudo" class="on">Tudo</button></div>
     <div class="seg" id="tp"><button data-t="pedido" class="on">Pedidos</button><button data-t="carrinho">Carrinhos abandonados</button></div>
     <div class="seg" id="pg"><button data-g="todos" class="on">Todos</button><button data-g="Cartão">Cartão</button><button data-g="Pix">Pix</button></div>
-    <a class="btn" href="#comparar">Comparar</a> <a class="btn" href="../">Painel de vendas</a>
+    <a class="btn" href="#analises">Análises</a> <a class="btn" href="#comparar">Comparar</a> <a class="btn" href="../">Painel de vendas</a>
     <button class="btn" id="sair" hidden>Sair</button>
   </div>
 </div></header>
@@ -115,6 +122,21 @@ footer .gm b{font-family:Montserrat,Inter;font-weight:800;color:var(--ink2);lett
   <div class="card">
     <div class="barra"><input class="search" id="busca" placeholder="Buscar pedido, nome, e-mail, CPF, cidade, IP…"><span class="mut" id="cont"></span></div>
     <div style="max-height:70vh;overflow:auto"><table id="tab"></table></div>
+  </div>
+</section>
+
+<section id="analises">
+  <h2>Análises</h2>
+  <div class="sub">Carrinhos abandonados ficam guardados por 30 dias na Nuvemshop; os gráficos de tentativas cobrem só esse período. "Suspeito" = risco alto ou golpe.</div>
+  <div id="alerta"></div>
+  <div class="kpis" id="kAn"></div>
+  <div class="gr">
+    <div class="card"><h3>Tentativas de pagamento recusadas por dia</h3><span class="mut">Soma das tentativas nos carrinhos que não viraram venda</span><div class="cv"><canvas id="gTent"></canvas></div></div>
+    <div class="card"><h3>Carrinhos suspeitos × golpes que passaram</h3><span class="mut">Quanto mais tentativas suspeitas no dia, maior a chance de um golpe ser aprovado</span><div class="cv"><canvas id="gConv"></canvas></div></div>
+    <div class="card"><h3>Pedidos por dia, por risco</h3><span class="mut">Últimos 30 dias</span><div class="cv"><canvas id="gPed"></canvas></div></div>
+    <div class="card"><h3>Onde estão os suspeitos</h3><span class="mut">Pedidos e carrinhos suspeitos por cidade, últimos 30 dias</span><div class="cv"><canvas id="gCid"></canvas></div></div>
+    <div class="card"><h3>Horário das tentativas suspeitas</h3><span class="mut">Carrinhos suspeitos e golpes por hora do dia</span><div class="cv"><canvas id="gHora"></canvas></div></div>
+    <div class="card"><h3>Validades de cartão mais usadas nos suspeitos</h3><span class="mut">Lotes de cartões: mesma bandeira e validade em vários golpes</span><div class="cv"><canvas id="gVal"></canvas></div></div>
   </div>
 </section>
 
@@ -278,6 +300,54 @@ function comparar(){
   }).join('')+'</tbody>';
   document.querySelectorAll('#tab .sel').forEach(c => c.checked = SEL.has(+c.dataset.s));
 }
+const SUSP = p => ['Golpe','Alto'].includes(p.risco);
+const CR = {red:'#B03A2E', amb:'#D08A2E', lt:'#D9CEC0', ink:'#5E5047', grn:'#4F9A6E'};
+function analises(){
+  if (!window.Chart) { $('#analises .gr').innerHTML = '<span class="mut">Gráficos indisponíveis sem internet.</span>'; return; }
+  Chart.register(ChartDataLabels);
+  Chart.defaults.font.family = 'Inter'; Chart.defaults.color = CR.ink;
+  const dl = {display: c => (c.dataset.data[c.dataIndex]||0) > 0, color:'#fff', font:{weight:700, size:10}};
+  const dlTop = {display: c => (c.dataset.data[c.dataIndex]||0) > 0, anchor:'end', align:'end', offset:1, color:CR.ink, font:{weight:600, size:10}};
+  const P = D.pedidos.filter(p=>p.tipo==='pedido'), C = D.pedidos.filter(p=>p.tipo==='carrinho');
+  const ult = D.pedidos.reduce((m,p)=>p.data>m?p.data:m,'');
+  const dias = []; for (let d=new Date(ult+'T12:00'), i=0; i<30; i++, d.setDate(d.getDate()-1)) dias.unshift(d.toISOString().slice(0,10));
+  const lab = dias.map(d=>d.slice(8,10)+'/'+d.slice(5,7));
+  const por = (L, f) => dias.map(d => L.filter(p=>p.data===d).reduce((s,p)=>s+f(p),0));
+  const opt = (stack, extra={}) => ({responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom', labels:{boxWidth:10, font:{size:11}}}, datalabels:dl, tooltip:{mode:'index', intersect:false}},
+    scales:{x:{stacked:stack, grid:{display:false}, ticks:{font:{size:10}, maxRotation:0, autoSkip:true}}, y:{stacked:stack, beginAtZero:true, grid:{color:'#F1EAE0'}, ticks:{precision:0}}}, ...extra});
+  const bar = (id, labels, datasets, o) => new Chart($('#'+id), {type:'bar', data:{labels, datasets:datasets.map(d=>({borderRadius:4, borderSkipped:'start', maxBarThickness:28, ...d}))}, options:o});
+
+  // alerta + kpis
+  const ontem = dias[dias.length-1], c24 = C.filter(p=>p.data===ontem && SUSP(p));
+  const recentes = dias.slice(-2), cRec = C.filter(p=>recentes.includes(p.data) && SUSP(p));
+  const al = $('#alerta');
+  if (cRec.length >= 3) { al.className='on'; al.innerHTML = `<b>Onda de tentativas de golpe:</b> ${cRec.length} carrinhos suspeitos e ${cRec.reduce((s,p)=>s+p.tent,0)} tentativas recusadas entre ${dBR(recentes[0])} e ${dBR(recentes[1])}. Confira com atenção todos os pedidos de cartão desses dias antes de enviar.`; }
+  else { al.className='off'; al.innerHTML = `Sem onda de tentativas suspeitas nos últimos 2 dias (${cRec.length} carrinho${cRec.length===1?'':'s'} suspeito${cRec.length===1?'':'s'}).`; }
+  const cS = C.filter(SUSP), gol = P.filter(p=>p.risco==='Golpe'), gol30 = gol.filter(p=>p.data>=dias[0]);
+  const tx = cS.length ? gol30.length/(cS.length+gol30.length)*100 : 0;
+  $('#kAn').innerHTML = [['Tentativas recusadas (30d)', C.reduce((s,p)=>s+p.tent,0), C.filter(p=>p.tent).length+' carrinhos'],
+    ['Carrinhos suspeitos (30d)', cS.length, brl(cS.reduce((s,p)=>s+p.total,0))+' tentados'],
+    ['Golpes que passaram (30d)', gol30.length, brl(gol30.reduce((s,p)=>s+p.total,0)), 'k-golpe'],
+    ['Taxa de aprovação do golpe', tx.toLocaleString('pt-BR',{maximumFractionDigits:0})+'%', 'golpes ÷ (golpes + carrinhos suspeitos)'],
+    ['Pedidos de risco alto/médio (30d)', P.filter(p=>p.data>=dias[0]&&['Alto','Médio'].includes(p.risco)).length, 'para conferir', 'k-medio']]
+    .map(([t,v,d,cl])=>`<div class="kpi ${cl||''}" style="cursor:default"><div class="kl">${t}</div><div class="kv">${v}</div><div class="kd">${d}</div></div>`).join('');
+
+  bar('gTent', lab, [{label:'Suspeitas', data:por(C.filter(SUSP), p=>p.tent), backgroundColor:CR.red}, {label:'Outras', data:por(C.filter(p=>!SUSP(p)), p=>p.tent), backgroundColor:CR.lt}], opt(true));
+  bar('gConv', lab, [{label:'Carrinhos suspeitos (recusados)', data:por(cS, ()=>1), backgroundColor:CR.amb}, {label:'Golpes aprovados', data:por(gol, ()=>1), backgroundColor:CR.red}], opt(true));
+  bar('gPed', lab, [{label:'Golpe / alto', data:por(P.filter(SUSP), ()=>1), backgroundColor:CR.red}, {label:'Médio', data:por(P.filter(p=>p.risco==='Médio'), ()=>1), backgroundColor:CR.amb},
+    {label:'Baixo / sem sinais', data:por(P.filter(p=>!SUSP(p)&&p.risco!=='Médio'), ()=>1), backgroundColor:CR.lt}], opt(true));
+  const cid = {}; D.pedidos.filter(p=>SUSP(p)&&p.data>=dias[0]&&p.cidade).forEach(p=>{ const k=p.cidade+' / '+p.uf; cid[k]=cid[k]||[0,0]; cid[k][p.tipo==='pedido'?1:0]++; });
+  const cl = Object.entries(cid).sort((a,b)=>(b[1][0]+b[1][1])-(a[1][0]+a[1][1])).slice(0,10);
+  bar('gCid', cl.map(x=>x[0]), [{label:'Carrinhos suspeitos', data:cl.map(x=>x[1][0]), backgroundColor:CR.amb}, {label:'Pedidos golpe / alto', data:cl.map(x=>x[1][1]), backgroundColor:CR.red}],
+    opt(true, {indexAxis:'y', scales:{x:{stacked:true, beginAtZero:true, ticks:{precision:0}, grid:{color:'#F1EAE0'}}, y:{stacked:true, grid:{display:false}, ticks:{font:{size:11}}}}}));
+  const hs = [...Array(24).keys()];
+  const hh = L => hs.map(h=>L.filter(p=>+p.hora.slice(0,2)===h).length);
+  bar('gHora', hs.map(h=>h+'h'), [{label:'Carrinhos suspeitos', data:hh(cS), backgroundColor:CR.amb}, {label:'Pedidos golpe / alto', data:hh(P.filter(SUSP)), backgroundColor:CR.red}], opt(true));
+  const vv = {}; D.pedidos.filter(p=>SUSP(p)&&p.validade&&p.bandeira).forEach(p=>{ const k=p.bandeira+' '+p.validade; vv[k]=(vv[k]||0)+1; });
+  const vl = Object.entries(vv).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  bar('gVal', vl.map(x=>x[0]), [{label:'Pedidos e carrinhos suspeitos', data:vl.map(x=>x[1]), backgroundColor:CR.red}],
+    opt(false, {plugins:{legend:{display:false}, datalabels:dlTop}, indexAxis:'y', scales:{x:{beginAtZero:true, ticks:{precision:0}, grid:{color:'#F1EAE0'}}, y:{grid:{display:false}}}}));
+}
 function desenhar(){
   $('#tit').textContent = S.tp==='carrinho' ? 'Carrinhos abandonados' : 'Pedidos e risco';
   $('#pg').style.display = S.tp==='carrinho' ? 'none' : '';
@@ -296,6 +366,7 @@ function iniciar(dados){
   document.querySelectorAll('#tp button').forEach(b => b.onclick = () => { S.tp=b.dataset.t; document.querySelectorAll('#tp button').forEach(x=>x.classList.toggle('on',x===b)); desenhar(); });
   document.querySelectorAll('#pg button').forEach(b => b.onclick = () => { S.pg=b.dataset.g; document.querySelectorAll('#pg button').forEach(x=>x.classList.toggle('on',x===b)); desenhar(); });
   $('#busca').oninput = desenhar;
+  try { analises(); } catch(e) { console.error(e); }
   document.querySelectorAll('#atalhos button').forEach(b => b.onclick = () => { const a=b.dataset.a; SEL.clear();
     if (a!=='limpar') D.pedidos.filter(p => a==='golpe' ? p.risco==='Golpe' : ['Golpe','Alto','Médio'].includes(p.risco)).forEach(p=>SEL.add(p.num));
     comparar(); });
