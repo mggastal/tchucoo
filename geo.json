@@ -1354,5 +1354,23 @@
 "cidade": "Zé Doca",
 "uf": "Maranhão",
 "parc": 2
+},
+"333": {
+"ap": "Celular",
+"cidade": "Nova Friburgo",
+"uf": "Rio de Janeiro",
+"parc": 0
+},
+"334": {
+"ap": "Celular",
+"cidade": "Itupeva",
+"uf": "São Paulo",
+"parc": 0
+},
+"335": {
+"ap": "Computador",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 0
 }
 }

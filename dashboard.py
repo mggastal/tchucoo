@@ -25,7 +25,7 @@ INICIO     = "2026-08-30"          # 1ª venda oficial na Nuvemshop
 EXCLUIR    = {109: "venda teste (dona da loja)"}
 RE_VENDAS  = r"VENDAS"            # campanhas que entram no ROAS padrão
 BLACK      = {"inicio": "2026-10-21", "fim": "", "campanha": "BLACKFRIDAY"}
-STATUS_FORA = {"Recusado"}   # Pendente conta (Pix demora a confirmar na Nuvemshop)
+STATUS_FORA = {"Recusado", "Cancelado"}   # Pendente conta (Pix demora a confirmar na Nuvemshop)
 IMG_DIR    = Path("imgs")
 
 BRT = timezone(timedelta(hours=-3))
