@@ -1372,5 +1372,29 @@
 "cidade": "Rio de Janeiro",
 "uf": "Rio de Janeiro",
 "parc": 0
+},
+"336": {
+"ap": "Computador",
+"cidade": "Mesquita",
+"uf": "Rio de Janeiro",
+"parc": 1
+},
+"337": {
+"ap": "Computador",
+"cidade": "Barueri",
+"uf": "São Paulo",
+"parc": 0
+},
+"338": {
+"ap": "Celular",
+"cidade": "Rio de Janeiro",
+"uf": "Rio de Janeiro",
+"parc": 1
+},
+"339": {
+"ap": "Celular",
+"cidade": "Londrina",
+"uf": "Paraná",
+"parc": 0
 }
 }

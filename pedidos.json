@@ -1,4 +1,60 @@
 {
+ "339": {
+  "num": 339,
+  "data": "2026-12-11",
+  "hora": "17:26",
+  "cliente": "Larissa S.",
+  "cliente_id": "3166a8a5a5",
+  "total": 113.77,
+  "unidades": 2,
+  "status": "Recebido",
+  "pagamento": "Getnet - Pix",
+  "envio_status": "Enviada",
+  "envio": "Frete fixo",
+  "itens": []
+ },
+ "338": {
+  "num": 338,
+  "data": "2026-12-11",
+  "hora": "15:54",
+  "cliente": "Thamara L.",
+  "cliente_id": "e83058e528",
+  "total": 76.98,
+  "unidades": 1,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Enviada",
+  "envio": "Frete fixo",
+  "itens": []
+ },
+ "337": {
+  "num": 337,
+  "data": "2026-12-11",
+  "hora": "14:57",
+  "cliente": "Aline C.",
+  "cliente_id": "446eef7f18",
+  "total": 83.47,
+  "unidades": 2,
+  "status": "Recebido",
+  "pagamento": "Getnet - Pix",
+  "envio_status": "Enviada",
+  "envio": "São Paulo",
+  "itens": []
+ },
+ "336": {
+  "num": 336,
+  "data": "2026-12-10",
+  "hora": "16:18",
+  "cliente": "Giovana P.",
+  "cliente_id": "eb125bf50a",
+  "total": 597.16,
+  "unidades": 9,
+  "status": "Recebido",
+  "pagamento": "Getnet - Cartão de crédito",
+  "envio_status": "Enviada",
+  "envio": "Frete fixo",
+  "itens": []
+ },
  "335": {
   "num": 335,
   "data": "2026-12-10",
@@ -2610,7 +2666,7 @@
   "unidades": 3,
   "status": "Recebido",
   "pagamento": "Getnet - Pix",
-  "envio_status": "Enviada",
+  "envio_status": "Entregue",
   "envio": "São Paulo",
   "itens": [
    {
