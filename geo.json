@@ -1396,5 +1396,41 @@
 "cidade": "Londrina",
 "uf": "Paraná",
 "parc": 0
+},
+"340": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"341": {
+"ap": "Celular",
+"cidade": "Mogi das Cruzes",
+"uf": "São Paulo",
+"parc": 1
+},
+"342": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"343": {
+"ap": "Celular",
+"cidade": "São José",
+"uf": "Santa Catarina",
+"parc": 0
+},
+"344": {
+"ap": "Computador",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"345": {
+"ap": "Computador",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
 }
 }
