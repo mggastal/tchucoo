@@ -1432,5 +1432,17 @@
 "cidade": "São Paulo",
 "uf": "São Paulo",
 "parc": 0
+},
+"346": {
+"ap": "Computador",
+"cidade": "Florianópolis",
+"uf": "Santa Catarina",
+"parc": 2
+},
+"347": {
+"ap": "Computador",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
 }
 }
