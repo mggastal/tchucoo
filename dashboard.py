@@ -22,7 +22,9 @@ SHEET_ID   = "1FUPZl8XwP09ADnswnfENoPUxWNcQRp8PR_hyv0o0XC8"
 TEMPLATE   = "template.html"
 SAIDA      = "index.html"
 INICIO     = "2026-08-30"          # 1ª venda oficial na Nuvemshop
-EXCLUIR    = {109: "venda teste (dona da loja)"}
+EXCLUIR    = {109: "venda teste (dona da loja)",
+              # golpes confirmados (painel antifraude); #327 #328 #329 #332 já cancelados na Nuvemshop
+              **{n: "golpe confirmado" for n in (132, 298, 300, 303, 313, 336)}}
 RE_VENDAS  = r"VENDAS"            # campanhas que entram no ROAS padrão
 BLACK      = {"inicio": "2026-10-21", "fim": "", "campanha": "BLACKFRIDAY"}
 STATUS_FORA = {"Recusado", "Cancelado"}   # Pendente conta (Pix demora a confirmar na Nuvemshop)
