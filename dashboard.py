@@ -23,6 +23,7 @@ TEMPLATE   = "template.html"
 SAIDA      = "index.html"
 INICIO     = "2026-08-30"          # 1ª venda oficial na Nuvemshop
 EXCLUIR    = {109: "venda teste (dona da loja)",
+              325: "fora a pedido (entrega em disputa)",
               # golpes confirmados (painel antifraude); #327 #328 #329 #332 já cancelados na Nuvemshop
               **{n: "golpe confirmado" for n in (132, 137, 246, 298, 300, 303, 313, 336, 350)}}
 RE_VENDAS  = r"VENDAS"            # campanhas que entram no ROAS padrão
