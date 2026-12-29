@@ -1444,5 +1444,53 @@
 "cidade": "São Paulo",
 "uf": "São Paulo",
 "parc": 0
+},
+"348": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 0
+},
+"349": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"350": {
+"ap": "Computador",
+"cidade": "Osasco",
+"uf": "São Paulo",
+"parc": 1
+},
+"351": {
+"ap": "Celular",
+"cidade": "Campinas",
+"uf": "São Paulo",
+"parc": 1
+},
+"352": {
+"ap": "Celular",
+"cidade": "Santo André",
+"uf": "São Paulo",
+"parc": 2
+},
+"353": {
+"ap": "Computador",
+"cidade": "Belo Horizonte",
+"uf": "Minas Gerais",
+"parc": 0
+},
+"354": {
+"ap": "Celular",
+"cidade": "São Paulo",
+"uf": "São Paulo",
+"parc": 1
+},
+"355": {
+"ap": "Celular",
+"cidade": "Curitiba",
+"uf": "Paraná",
+"parc": 0
 }
 }
